@@ -9,7 +9,6 @@ import {
 
 
 import {
-  getRankingTeaserUrl,
   getSupabaseRankingServer
 } from "@/utils/supabaseRankingServer"
 
@@ -103,12 +102,6 @@ export async function generateMetadata(
     })
 
 
-  const teaserUrl =
-    await getRankingTeaserUrl(
-      id
-    )
-
-
   return {
 
     title,
@@ -127,9 +120,7 @@ export async function generateMetadata(
     openGraph: {
 
       type:
-        teaserUrl
-          ? "video.other"
-          : "article",
+        "article",
 
       url:
         canonicalUrl,
@@ -152,23 +143,7 @@ export async function generateMetadata(
           ogImageUrl
         )
 
-      ],
-
-      ...(
-        teaserUrl
-          ? {
-              videos: [
-                {
-                  url: teaserUrl,
-                  secureUrl: teaserUrl,
-                  type: "video/mp4",
-                  width: 1080,
-                  height: 1920
-                }
-              ]
-            }
-          : {}
-      )
+      ]
 
     },
 

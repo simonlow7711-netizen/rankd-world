@@ -259,7 +259,7 @@ export default function RootLayout({
 
         <script
           type="module"
-          src="/rankd-teaser-encode.js?v=11"
+          src="/rankd-teaser-encode.js?v=12"
         />
 
         <script

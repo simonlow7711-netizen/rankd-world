@@ -674,7 +674,7 @@ export async function encodeRankingTeaser(
       codec: "avc1.420028",
       width: EXPORT_WIDTH,
       height: EXPORT_HEIGHT,
-      bitrate: 8_000_000,
+      bitrate: 2_500_000,
       framerate: EXPORT_FPS,
       latencyMode: "quality"
     }
@@ -1069,13 +1069,6 @@ export default function AnimatedRankPreview({
 
     if (teaserUrl) {
       setIsPreparing(false)
-      videoPromiseRef.current =
-        fetchTeaserFile(
-          teaserUrl
-        ).catch(error => {
-          videoPromiseRef.current = null
-          throw error
-        })
       return
     }
 

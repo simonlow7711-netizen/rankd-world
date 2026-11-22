@@ -392,7 +392,7 @@ async function encodeRankingTeaser(options) {
       codec: "avc1.420028",
       width: EXPORT_WIDTH,
       height: EXPORT_HEIGHT,
-      bitrate: 8000000,
+      bitrate: 2500000,
       framerate: EXPORT_FPS,
       latencyMode: "quality"
     }
