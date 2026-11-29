@@ -1184,14 +1184,15 @@ export default function RankClient({
                   w-full
                   max-w-full
                   min-w-0
-                  text-4xl
-                  sm:text-5xl
+                  text-[1.7rem]
+                  sm:text-4xl
                   md:text-5xl
                   lg:text-6xl
                   font-black
                   text-balance
                   break-words
-                  [overflow-wrap:anywhere]
+                  hyphens-none
+                  [overflow-wrap:break-word]
                   ${theme.title}
                 `}
               >

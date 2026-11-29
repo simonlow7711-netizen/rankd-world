@@ -134,7 +134,7 @@ function getTheme(
     categoryLabel:
       theme.name,
     title:
-      `text-3xl ${theme.titleClass}`,
+      `text-[1.7rem] md:text-3xl ${theme.titleClass}`,
     index:
       theme.index
   }
@@ -602,7 +602,8 @@ export default function RankingCard({
             font-black
             text-balance
             break-words
-            [overflow-wrap:anywhere]
+            hyphens-none
+            [overflow-wrap:break-word]
             ${theme.title}
           `}
 

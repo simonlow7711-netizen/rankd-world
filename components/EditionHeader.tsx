@@ -54,7 +54,9 @@ export function EditionTitle({
         min-w-0
         max-w-full
         break-words
-        [overflow-wrap:anywhere]
+        hyphens-none
+        [overflow-wrap:break-word]
+        max-md:leading-[1.12]
       "
     >
       {children}
@@ -80,15 +82,15 @@ const bleedClass = {
 
 const spineClass = {
   card:
-    "w-[72px] min-h-[200px] md:w-[84px]",
+    "w-[56px] min-h-[200px] md:w-[84px]",
   tile:
-    "w-[64px] min-h-[188px] md:w-[76px]",
+    "w-[52px] min-h-[188px] md:w-[76px]",
   hero:
     "w-[84px] min-h-[240px] md:w-[104px]",
   page:
     "w-[84px] min-h-[220px] md:w-[104px]",
   rank:
-    "w-[84px] min-h-[280px] md:w-[112px]"
+    "w-[56px] min-h-[240px] md:w-[112px]"
 }
 
 
@@ -145,7 +147,7 @@ export default function EditionHeader({
         <div
           className="
             min-w-0
-            px-5
+            px-4
             py-5
             text-left
             md:px-7
