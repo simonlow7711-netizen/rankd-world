@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 
 import TrackedLink from "@/components/TrackedLink"
@@ -203,14 +204,13 @@ export default function PhotoRankdSection({
                     bg-[#EFEBE3]
                   "
                 >
-                  <img
+                  <Image
                     src={photoRankd.image_url}
                     alt={photoRankd.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 420px"
+                    quality={65}
                     className="
-                      absolute
-                      inset-0
-                      h-full
-                      w-full
                       object-cover
                     "
                   />

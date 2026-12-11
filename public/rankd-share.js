@@ -167,7 +167,7 @@
       return teaserStore()[rankingId]
     }
     var teaserUrl = root.getAttribute("data-teaser-url") || ""
-    if (!teaserUrl) {
+    if (!teaserUrl || teaserUrl.indexOf("blob:") !== 0) {
       return null
     }
     var response = await fetch(teaserUrl, { mode: "cors" })
@@ -465,11 +465,6 @@
         actions.hidden = false
       }
       setStatus("Video ready.")
-      if (rankingId && typeof window.__rankdPublishTeaser === "function") {
-        try {
-          await window.__rankdPublishTeaser(rankingId, blob)
-        } catch (error) {}
-      }
       return objectUrl
     } catch (error) {
       setStatus(

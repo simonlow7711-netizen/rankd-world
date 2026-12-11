@@ -13,7 +13,6 @@ import {
 
 import {
   downloadTeaserFile,
-  fetchTeaserFile,
   publishRankingTeaser,
   rankingVideoCaption,
   shareRankingVideoFile,
@@ -1017,13 +1016,7 @@ export default function AnimatedRankPreview({
   function ensureVideoBlob() {
     if (!videoPromiseRef.current) {
       videoPromiseRef.current =
-        (
-          teaserUrl
-            ? fetchTeaserFile(
-                teaserUrl
-              )
-            : createVideoBlob()
-        ).catch(error => {
+        createVideoBlob().catch(error => {
           videoPromiseRef.current = null
           throw error
         })

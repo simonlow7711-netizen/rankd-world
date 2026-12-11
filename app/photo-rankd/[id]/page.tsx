@@ -5,6 +5,8 @@ import {
   useState
 } from "react"
 
+import Image from "next/image"
+
 import {
   useParams
 } from "next/navigation"
@@ -668,13 +670,23 @@ export default function PhotoRankdPage() {
               }}
             >
 
-              <img
+              <Image
                 className="photo-rankd-image"
                 src={
                   photoRankd.image_url
                 }
                 alt={
                   photoRankd.title
+                }
+                width={
+                  1400
+                }
+                height={
+                  1050
+                }
+                sizes="(max-width: 900px) 100vw, 720px"
+                quality={
+                  70
                 }
                 style={{
                   display:

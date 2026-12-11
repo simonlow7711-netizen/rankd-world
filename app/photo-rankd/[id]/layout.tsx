@@ -12,6 +12,11 @@ import {
   indexableRobots
 } from "@/utils/siteUrl"
 
+import {
+  sharePreviewImage,
+  sharePreviewUrl
+} from "@/utils/ogImage"
+
 
 type PhotoRankdMetadata = {
 
@@ -139,15 +144,12 @@ export async function generateMetadata({
 
       images: [
 
-        {
-
-          url:
-            photoRankd.image_url,
-
-          alt:
-            photoRankd.title
-
-        }
+        sharePreviewImage(
+          photoRankd.title,
+          sharePreviewUrl({
+            title: photoRankd.title
+          })
+        )
 
       ]
 
@@ -163,9 +165,9 @@ export async function generateMetadata({
       description,
 
       images: [
-
-        photoRankd.image_url
-
+        sharePreviewUrl({
+          title: photoRankd.title
+        })
       ]
 
     },

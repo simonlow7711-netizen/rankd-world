@@ -23,7 +23,6 @@ import {
 import PlatformMark from "@/components/share/PlatformMark"
 
 import {
-  publishRankingTeaser,
   rankingVideoCaption,
   teaserFileName
 } from "@/utils/teaser"
@@ -324,12 +323,6 @@ export default function ShareButton({
             "Video ready."
           )
 
-          if (options.rankingId) {
-            await publishRankingTeaser(
-              options.rankingId,
-              blob
-            )
-          }
         } catch (error) {
           console.error(
             error
