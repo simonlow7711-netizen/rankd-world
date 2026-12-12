@@ -56,7 +56,8 @@ export function EditionTitle({
         break-words
         hyphens-none
         [overflow-wrap:break-word]
-        max-md:leading-[1.12]
+        [text-wrap:pretty]
+        max-md:!leading-[1.2]
       "
     >
       {children}

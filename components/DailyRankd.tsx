@@ -174,8 +174,9 @@ export default function DailyRankd({
                   font-black
                   leading-[0.94]
                   tracking-[-0.055em]
-                  text-balance
+                  break-words
                   hyphens-none
+                  [overflow-wrap:break-word]
                   md:text-6xl
                   lg:text-7xl
                 "

@@ -209,8 +209,9 @@ export default function NotificationCard({
               max-w-2xl
               text-2xl
               font-black
-              text-balance
+              break-words
               hyphens-none
+              [overflow-wrap:break-word]
               md:text-3xl
               ${theme.titleClass}
             `}
@@ -264,7 +265,9 @@ export default function NotificationCard({
                     font-black
                     leading-tight
                     tracking-[-0.03em]
-                    text-balance
+                    break-words
+                    hyphens-none
+                    [overflow-wrap:break-word]
                   "
                 >
                   {
@@ -331,7 +334,9 @@ export default function NotificationCard({
                     font-black
                     leading-tight
                     tracking-[-0.03em]
-                    text-balance
+                    break-words
+                    hyphens-none
+                    [overflow-wrap:break-word]
                   "
                 >
                   {

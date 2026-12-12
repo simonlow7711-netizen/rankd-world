@@ -38,7 +38,7 @@ export default function CategoryCover({
       ? "text-5xl md:text-7xl"
       : isIndex
         ? "text-3xl md:text-[2.15rem]"
-        : "text-[1.65rem] md:text-2xl"
+        : "text-[1.3rem] md:text-2xl"
 
   return (
     <div
@@ -110,6 +110,9 @@ export default function CategoryCover({
                     max-w-[16ch]
                     text-left
                     font-black
+                    break-words
+                    hyphens-none
+                    [overflow-wrap:break-word]
                     ${theme.titleClass}
                     ${titleSize}
                   `}
@@ -130,6 +133,9 @@ export default function CategoryCover({
                     max-w-[16ch]
                     text-left
                     font-black
+                    break-words
+                    hyphens-none
+                    [overflow-wrap:break-word]
                     ${theme.titleClass}
                     ${titleSize}
                   `}

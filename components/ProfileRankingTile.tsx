@@ -112,11 +112,14 @@ export default function ProfileRankingTile({
               mx-auto
               mt-4
               max-w-xl
-              text-3xl
+              text-[1.3rem]
               font-black
-              text-balance
+              break-words
               hyphens-none
+              [overflow-wrap:break-word]
+              !leading-[1.2]
               md:text-4xl
+              md:!leading-[1.05]
               ${theme.titleClass}
             `}
           >

@@ -134,7 +134,7 @@ function getTheme(
     categoryLabel:
       theme.name,
     title:
-      `text-[1.7rem] md:text-3xl ${theme.titleClass}`,
+      `text-[1.3rem] md:text-3xl !leading-[1.2] md:!leading-[1.05] ${theme.titleClass}`,
     index:
       theme.index
   }
@@ -600,7 +600,6 @@ export default function RankingCard({
             min-w-0
             max-w-full
             font-black
-            text-balance
             break-words
             hyphens-none
             [overflow-wrap:break-word]
@@ -934,6 +933,9 @@ export default function RankingCard({
                                                   md:text-lg
                                                   font-black
                                                   leading-tight
+                                                  break-words
+                                                  hyphens-none
+                                                  [overflow-wrap:break-word]
                                                 `
                                               : `
                                                   mt-3
@@ -969,7 +971,8 @@ export default function RankingCard({
                                 min-w-0
                                 w-full
                                 break-words
-                                [overflow-wrap:anywhere]
+                                hyphens-none
+                                [overflow-wrap:break-word]
                                 font-black
                                 leading-tight
                               "

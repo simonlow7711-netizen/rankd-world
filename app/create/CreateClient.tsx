@@ -2177,8 +2177,9 @@ export default function CreateClient(){
                   text-base
                   font-black
                   leading-tight
-                  text-balance
+                  break-words
                   hyphens-none
+                  [overflow-wrap:break-word]
                 "
               >
                 {stripRankingPrefix(

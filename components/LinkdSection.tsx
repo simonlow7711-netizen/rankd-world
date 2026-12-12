@@ -266,8 +266,9 @@ export default function LinkdSection({
                           mt-2
                           text-xl
                           font-black
-                          text-balance
+                          break-words
                           hyphens-none
+                          [overflow-wrap:break-word]
                           ${theme.titleClass}
                         `}
                       >

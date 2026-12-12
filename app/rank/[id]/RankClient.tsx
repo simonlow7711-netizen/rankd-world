@@ -1189,7 +1189,6 @@ export default function RankClient({
                   md:text-5xl
                   lg:text-6xl
                   font-black
-                  text-balance
                   break-words
                   hyphens-none
                   [overflow-wrap:break-word]
@@ -1513,6 +1512,9 @@ export default function RankClient({
                                                           font-black
                                                           leading-[0.95]
                                                           tracking-[-0.035em]
+                                                          break-words
+                                                          hyphens-none
+                                                          [overflow-wrap:break-word]
                                                         `
                                                       : `
                                                           mt-4
@@ -1537,11 +1539,15 @@ export default function RankClient({
                                 : (
                                     <div
                                       className="
+                                        min-w-0
                                         text-2xl
                                         md:text-3xl
                                         font-black
                                         leading-[0.95]
                                         tracking-[-0.035em]
+                                        break-words
+                                        hyphens-none
+                                        [overflow-wrap:break-word]
                                       "
                                     >
                                       {

@@ -745,8 +745,9 @@ export default function EntryExperience({
                           font-black
                           leading-[0.86]
                           tracking-[-0.06em]
-                          text-balance
+                          break-words
                           hyphens-none
+                          [overflow-wrap:break-word]
                           md:text-6xl
                           lg:text-7xl
                         "
@@ -888,6 +889,9 @@ export default function EntryExperience({
                                   font-black
                                   leading-tight
                                   tracking-[-0.025em]
+                                  break-words
+                                  hyphens-none
+                                  [overflow-wrap:break-word]
                                   md:text-3xl
                                 "
                               >

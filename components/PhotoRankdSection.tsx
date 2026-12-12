@@ -244,8 +244,9 @@ export default function PhotoRankdSection({
                       font-black
                       leading-[0.95]
                       tracking-[-0.045em]
-                      text-balance
+                      break-words
                       hyphens-none
+                      [overflow-wrap:break-word]
                       md:text-3xl
                     "
                   >
