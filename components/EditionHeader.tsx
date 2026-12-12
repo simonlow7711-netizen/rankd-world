@@ -83,7 +83,7 @@ const bleedClass = {
 
 const spineClass = {
   card:
-    "w-[56px] min-h-[200px] md:w-[84px]",
+    "w-[52px] min-h-[200px] md:w-[56px]",
   tile:
     "w-[52px] min-h-[188px] md:w-[76px]",
   hero:
@@ -148,10 +148,11 @@ export default function EditionHeader({
         <div
           className="
             min-w-0
+            [container-type:inline-size]
             px-4
             py-5
             text-left
-            md:px-7
+            md:px-5
             md:py-6
           "
         >
