@@ -2,6 +2,10 @@ import {
   supabase
 } from "@/utils/supabase"
 
+import {
+  siteStorageSrc
+} from "@/utils/siteStorage"
+
 
 export type PhotoRankdPreview = {
   id: string
@@ -48,6 +52,9 @@ export async function getPublishedPhotoRankds(): Promise<PhotoRankdPreview[]> {
       description:
         item.description,
       image_url:
+        siteStorageSrc(
+          item.image_url
+        ) ||
         item.image_url,
       ranking_ids:
         Array.isArray(

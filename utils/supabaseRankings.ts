@@ -61,7 +61,6 @@ function mapRanking(
     description:parsedDescription.text,
     mediaUrl:parsedDescription.mediaUrl,
     teaserUrl:
-      row.teaser_url?.trim() ||
       null,
     items:items.map(
       item => ({

@@ -49,7 +49,6 @@ function mapRanking(
     description:parsedDescription.text,
     mediaUrl:parsedDescription.mediaUrl,
     teaserUrl:
-      row.teaser_url?.trim() ||
       null,
     items:items.map(
       item => ({
@@ -313,47 +312,9 @@ export async function getSupabaseRankingServer(
 
 
 export async function getRankingTeaserUrl(
-  id:string
+  _id:string
 ):Promise<string | null>{
 
-  const supabase =
-    await createSupabaseServerClient()
-
-
-  const {
-    data,
-    error
-  } = await supabase
-    .from("rankings")
-    .select(
-      "teaser_url"
-    )
-    .eq(
-      "id",
-      id
-    )
-    .maybeSingle()
-
-
-  if(
-    error ||
-    !data
-  ){
-
-    return null
-
-  }
-
-
-  const teaserUrl =
-    (
-      data as {
-        teaser_url?:string | null
-      }
-    ).teaser_url
-      ?.trim()
-
-
-  return teaserUrl || null
+  return null
 
 }

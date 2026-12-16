@@ -19,6 +19,10 @@ import {
   getSupabaseRanking
 } from "@/utils/supabaseRankings"
 
+import {
+  siteStorageSrc
+} from "@/utils/siteStorage"
+
 import ShareButton from "@/components/ShareButton"
 
 import RevealTopCover from "@/components/RevealTopCover"
@@ -222,6 +226,9 @@ export default function PhotoRankdPage() {
               data.description,
 
             image_url:
+              siteStorageSrc(
+                data.image_url
+              ) ||
               data.image_url,
 
             ranking_ids:
