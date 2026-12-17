@@ -3,7 +3,7 @@ import {
 } from "@/utils/supabase"
 
 import {
-  siteStorageSrc
+  photoRankdImageSrc
 } from "@/utils/siteStorage"
 
 
@@ -52,10 +52,10 @@ export async function getPublishedPhotoRankds(): Promise<PhotoRankdPreview[]> {
       description:
         item.description,
       image_url:
-        siteStorageSrc(
+        photoRankdImageSrc(
+          item.id,
           item.image_url
-        ) ||
-        item.image_url,
+        ),
       ranking_ids:
         Array.isArray(
           item.ranking_ids

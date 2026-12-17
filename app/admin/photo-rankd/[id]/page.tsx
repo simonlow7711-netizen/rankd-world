@@ -13,6 +13,10 @@ import {
   supabase
 } from "@/utils/supabase"
 
+import {
+  photoRankdImageSrc
+} from "@/utils/siteStorage"
+
 
 type Hotspot = {
   rankingId?: number
@@ -114,8 +118,20 @@ export default function PhotoRankdPage(){
         }
 
 
-        setPhotoRankd(
+        const loaded =
           data as PhotoRankd | null
+
+        setPhotoRankd(
+          loaded
+            ? {
+                ...loaded,
+                image_url:
+                  photoRankdImageSrc(
+                    loaded.id,
+                    loaded.image_url
+                  )
+              }
+            : null
         )
 
         setLoading(

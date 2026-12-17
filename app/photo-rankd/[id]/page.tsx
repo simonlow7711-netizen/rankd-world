@@ -20,7 +20,7 @@ import {
 } from "@/utils/supabaseRankings"
 
 import {
-  siteStorageSrc
+  photoRankdImageSrc
 } from "@/utils/siteStorage"
 
 import ShareButton from "@/components/ShareButton"
@@ -226,10 +226,10 @@ export default function PhotoRankdPage() {
               data.description,
 
             image_url:
-              siteStorageSrc(
+              photoRankdImageSrc(
+                data.id,
                 data.image_url
-              ) ||
-              data.image_url,
+              ),
 
             ranking_ids:
               Array.isArray(

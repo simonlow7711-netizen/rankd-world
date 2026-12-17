@@ -1,4 +1,8 @@
 import {
+  createClient
+} from "@supabase/supabase-js"
+
+import {
   NextRequest
 } from "next/server"
 
@@ -7,8 +11,11 @@ export const revalidate =
   2592000
 
 
+const BUCKET =
+  "photo-rankd"
+
 const ALLOWED_PREFIX =
-  "photo-rankd/"
+  `${BUCKET}/`
 
 
 function storageObjectPath(
@@ -42,7 +49,41 @@ function storageObjectPath(
     return null
   }
 
-  return path
+  return path.slice(
+    ALLOWED_PREFIX.length
+  )
+
+}
+
+
+function storageClient() {
+
+  const url =
+    process.env.NEXT_PUBLIC_SUPABASE_URL
+
+  const key =
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+  if (
+    !url ||
+    !key
+  ) {
+    return null
+  }
+
+  return createClient(
+    url,
+    key,
+    {
+      auth: {
+        persistSession:
+          false,
+        autoRefreshToken:
+          false
+      }
+    }
+  )
 
 }
 
@@ -66,12 +107,12 @@ export async function GET(
       parts
     )
 
-  const origin =
-    process.env.NEXT_PUBLIC_SUPABASE_URL
+  const supabase =
+    storageClient()
 
   if (
     !objectPath ||
-    !origin
+    !supabase
   ) {
 
     return new Response(
@@ -84,19 +125,22 @@ export async function GET(
 
   }
 
-  const upstream =
-    await fetch(
-      `${origin}/storage/v1/object/public/${objectPath}`,
-      {
-        next: {
-          revalidate:
-            2592000
-        }
-      }
-    )
+  const {
+    data,
+    error
+  } =
+    await supabase
+      .storage
+      .from(
+        BUCKET
+      )
+      .download(
+        objectPath
+      )
 
   if (
-    !upstream.ok
+    error ||
+    !data
   ) {
 
     return new Response(
@@ -109,20 +153,15 @@ export async function GET(
 
   }
 
-  const contentType =
-    upstream.headers.get(
-      "content-type"
-    ) ||
-    "application/octet-stream"
-
   return new Response(
-    upstream.body,
+    data,
     {
       status:
         200,
       headers: {
         "Content-Type":
-          contentType,
+          data.type ||
+          "image/jpeg",
         "Cache-Control":
           "public, s-maxage=2592000, stale-while-revalidate=86400"
       }
