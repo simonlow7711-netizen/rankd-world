@@ -212,14 +212,12 @@ export default function CreateClient(){
     )
 
   const hasLoadedParent =
-    useRef(false)
+    useRef("")
 
   const isHotTake =
     searchParams.get(
       "type"
     ) === "hot-take"
-    ||
-    parentRanking?.source === "hot_take"
 
 
   useEffect(
@@ -272,8 +270,6 @@ export default function CreateClient(){
 
       if(
         !hydrated
-        ||
-        hasLoadedParent.current
       ){
         return
       }
@@ -285,6 +281,33 @@ export default function CreateClient(){
         searchParams.get(
           "parent"
         )
+
+      const loadKey =
+        [
+          parentId ?? "",
+          searchParams.get(
+            "type"
+          ) ?? "",
+          searchParams.get(
+            "title"
+          ) ?? "",
+          searchParams.get(
+            "category"
+          ) ?? "",
+          searchParams.get(
+            "items"
+          ) ?? ""
+        ].join("|")
+
+      if(
+        hasLoadedParent.current ===
+        loadKey
+      ){
+        return
+      }
+
+      hasLoadedParent.current =
+        loadKey
 
       const rerankTitle =
         searchParams.get(
@@ -454,14 +477,68 @@ export default function CreateClient(){
 
       if(!parentId){
 
-        hasLoadedParent.current =
-          true
+        setParentRanking(
+          null
+        )
+
+        if(
+          !rerankTitle
+          &&
+          !rerankCategory
+          &&
+          !rerankItems
+        ){
+
+          setTitle(
+            ""
+          )
+
+          setCategory(
+            ""
+          )
+
+          setLocationSlug(
+            ""
+          )
+
+          setDescription(
+            ""
+          )
+
+          setMediaUrl(
+            ""
+          )
+
+          setHotTakeLine(
+            ""
+          )
+
+          setHotTakeClip(
+            null
+          )
+
+          setHotTakeClipKind(
+            null
+          )
+
+          setItems(
+            Array.from(
+              {
+                length: 7
+              },
+              () => ({
+                id:
+                  crypto.randomUUID(),
+                name:
+                  ""
+              })
+            )
+          )
+
+        }
 
         return
       }
-
-      hasLoadedParent.current =
-        true
 
       const parentRankingId =
         parentId
