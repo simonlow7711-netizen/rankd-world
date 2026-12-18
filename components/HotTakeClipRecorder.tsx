@@ -26,6 +26,232 @@ type HotTakeClipRecorderProps = {
 }
 
 
+function recorderErrorMessage(
+  error: unknown
+){
+
+  if(
+    typeof window !== "undefined"
+    &&
+    !window.isSecureContext
+  ){
+
+    return "Recording needs HTTPS."
+
+  }
+
+  if(
+    typeof MediaRecorder === "undefined"
+  ){
+
+    return "This browser cannot record a 7s clip."
+
+  }
+
+  if(
+    error instanceof DOMException
+  ){
+
+    if(
+      error.name === "NotAllowedError"
+      ||
+      error.name === "PermissionDeniedError"
+    ){
+
+      return "Camera or microphone was blocked. Allow both in the address bar and try again."
+
+    }
+
+    if(
+      error.name === "NotFoundError"
+      ||
+      error.name === "DevicesNotFoundError"
+    ){
+
+      return "No camera or microphone found."
+
+    }
+
+    if(
+      error.name === "NotReadableError"
+      ||
+      error.name === "TrackStartError"
+    ){
+
+      return "Camera or microphone is already in use by another app."
+
+    }
+
+    if(
+      error.name === "OverconstrainedError"
+      ||
+      error.name === "ConstraintNotSatisfiedError"
+    ){
+
+      return "This camera could not start. Try again, or use audio."
+
+    }
+
+    if(
+      error.name === "NotSupportedError"
+    ){
+
+      return "This browser cannot record a 7s clip."
+
+    }
+
+    if(
+      error.message.trim()
+    ){
+
+      return error.message
+
+    }
+
+  }
+
+  return "Could not start the recorder. Check camera and microphone permission."
+
+}
+
+
+async function requestHotTakeStream(
+  kind: ClipKind
+){
+
+  if(
+    !navigator.mediaDevices?.getUserMedia
+  ){
+
+    throw new DOMException(
+      "This browser cannot record a 7s clip.",
+      "NotSupportedError"
+    )
+
+  }
+
+  const attempts: MediaStreamConstraints[] =
+    kind === "video"
+      ? [
+          {
+            audio: true,
+            video: {
+              facingMode: "user"
+            }
+          },
+          {
+            audio: true,
+            video: true
+          }
+        ]
+      : [
+          {
+            audio: true,
+            video: {
+              facingMode: "user"
+            }
+          },
+          {
+            audio: true,
+            video: true
+          },
+          {
+            audio: true,
+            video: false
+          }
+        ]
+
+  let lastError: unknown =
+    null
+
+  for(
+    const constraints of attempts
+  ){
+
+    try{
+
+      const stream =
+        await navigator.mediaDevices.getUserMedia(
+          constraints
+        )
+
+      if(
+        kind === "audio"
+      ){
+
+        stream.getVideoTracks().forEach(
+          track => {
+
+            track.stop()
+
+            stream.removeTrack(
+              track
+            )
+
+          }
+        )
+
+      }
+
+      return stream
+
+    }catch(
+      error
+    ){
+
+      lastError =
+        error
+
+    }
+
+  }
+
+  throw lastError
+
+}
+
+
+function createHotTakeRecorder(
+  stream: MediaStream,
+  kind: ClipKind
+){
+
+  const types =
+    kind === "video"
+      ? [
+          "video/webm;codecs=vp9,opus",
+          "video/webm;codecs=vp8,opus",
+          "video/webm",
+          "video/mp4"
+        ]
+      : [
+          "audio/webm;codecs=opus",
+          "audio/webm",
+          "audio/mp4"
+        ]
+
+  const mimeType =
+    types.find(
+      type =>
+        MediaRecorder.isTypeSupported(
+          type
+        )
+    )
+
+  return mimeType
+    ? new MediaRecorder(
+        stream,
+        {
+          mimeType
+        }
+      )
+    : new MediaRecorder(
+        stream
+      )
+
+}
+
+
 export default function HotTakeClipRecorder({
   clip,
   kind,
@@ -153,8 +379,18 @@ export default function HotTakeClipRecorder({
 
     }
 
-    recorderRef.current
-      ?.stop()
+    const recorder =
+      recorderRef.current
+
+    if(
+      recorder
+      &&
+      recorder.state !== "inactive"
+    ){
+
+      recorder.stop()
+
+    }
 
     recorderRef.current =
       null
@@ -194,22 +430,8 @@ export default function HotTakeClipRecorder({
     try{
 
       const stream =
-        await navigator.mediaDevices.getUserMedia(
-          nextKind === "video"
-            ? {
-                audio:
-                  true,
-                video: {
-                  facingMode:
-                    "user"
-                }
-              }
-            : {
-                audio:
-                  true,
-                video:
-                  false
-              }
+        await requestHotTakeStream(
+          nextKind
         )
 
       streamRef.current =
@@ -219,8 +441,9 @@ export default function HotTakeClipRecorder({
         []
 
       const recorder =
-        new MediaRecorder(
-          stream
+        createHotTakeRecorder(
+          stream,
+          nextKind
         )
 
       recorderRef.current =
@@ -323,10 +546,19 @@ export default function HotTakeClipRecorder({
           200
         )
 
-    }catch{
+    }catch(
+      error
+    ){
+
+      console.error(
+        "HOT TAKE RECORDER ERROR",
+        error
+      )
 
       setError(
-        "Could not start the recorder. Check camera and microphone permission."
+        recorderErrorMessage(
+          error
+        )
       )
 
       stopStream()
