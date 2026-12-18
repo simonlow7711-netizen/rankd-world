@@ -115,7 +115,7 @@ function recorderErrorMessage(
     name === "PermissionDeniedError"
   ){
 
-    return "RANKD needs the microphone, and the camera for video. Click the padlock beside the address, set Microphone and Camera to Allow, then tap Record again."
+    return "This browser blocked the microphone or camera. Tap Record again if you get a prompt. If not: Chrome, use the tune icon left of the address → Site settings → Allow. Safari, use aA or Website Settings → Allow. Then reload."
 
   }
 
