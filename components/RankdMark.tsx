@@ -54,29 +54,21 @@ export default function RankdMark({
 
   const word =
     size === "sm"
-      ? isHottake
-        ? "text-[1.05rem]"
-        : "text-[15px]"
+      ? "text-[15px]"
       : size === "lg"
         ? isHottake
-          ? "text-5xl"
+          ? "text-4xl sm:text-5xl"
           : "text-4xl"
         : isHottake
-          ? "text-[2rem] sm:text-[2.35rem]"
+          ? "text-2xl sm:text-3xl"
           : "text-2xl"
 
   const shadow =
     size === "sm"
-      ? isHottake
-        ? "text-[3.25rem]"
-        : "text-[2.75rem]"
+      ? "text-[2.75rem]"
       : size === "lg"
-        ? isHottake
-          ? "text-[6.25rem]"
-          : "text-[5.5rem]"
-        : isHottake
-          ? "text-[5.5rem]"
-          : "text-[5rem]"
+        ? "text-[5.5rem]"
+        : "text-[5rem]"
 
   return (
     <span
@@ -124,10 +116,15 @@ export default function RankdMark({
                 z-10
                 whitespace-nowrap
                 select-none
+                font-sans
                 font-black
                 leading-none
-                tracking-[-0.065em]
                 text-black
+                ${
+                  isHottake
+                    ? "tracking-[-0.045em] [word-spacing:-0.08em]"
+                    : "tracking-[-0.065em]"
+                }
                 ${word}
               `}
             >
