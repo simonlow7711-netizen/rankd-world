@@ -205,6 +205,7 @@ export default function HotTakesSection({
                             className="
                               text-[11px]
                               font-black
+                              uppercase
                               tracking-[0.18em]
                             "
                             style={{
@@ -215,14 +216,7 @@ export default function HotTakesSection({
                             <EditionMark
                               theme={theme}
                             >
-                              {
-                                String(
-                                  index + 1
-                                ).padStart(
-                                  2,
-                                  "0"
-                                )
-                              }
+                              HOT TAKE
                             </EditionMark>
                           </p>
 

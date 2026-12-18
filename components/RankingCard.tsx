@@ -568,10 +568,46 @@ export default function RankingCard({
         }
 
 
+        {
+          ranking.source === "hot_take" && (
+
+            <p
+
+              className={`
+                mt-5
+                ${theme.accent}
+                uppercase
+                tracking-[0.2em]
+                text-[9px]
+                font-black
+              `}
+
+            >
+
+              <EditionMark
+                theme={
+                  edition
+                }
+              >
+
+                HOT TAKE
+
+              </EditionMark>
+
+            </p>
+
+          )
+        }
+
+
         <p
 
           className={`
-            mt-5
+            ${
+              ranking.source === "hot_take"
+                ? "mt-3"
+                : "mt-5"
+            }
             ${theme.accent}
             uppercase
             tracking-[0.2em]

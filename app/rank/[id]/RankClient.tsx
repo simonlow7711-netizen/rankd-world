@@ -1171,8 +1171,31 @@ export default function RankClient({
               "
             >
 
+              {
+                isHotTake && (
+                  <p
+                    className={`
+                      text-[11px]
+                      uppercase
+                      tracking-[0.25em]
+                      font-black
+                      ${theme.accent}
+                    `}
+                  >
+                    <EditionMark
+                      theme={
+                        theme.edition
+                      }
+                    >
+                      HOT TAKE
+                    </EditionMark>
+                  </p>
+                )
+              }
+
               <p
                 className={`
+                  ${isHotTake ? "mt-3" : ""}
                   text-[11px]
                   uppercase
                   tracking-[0.25em]
