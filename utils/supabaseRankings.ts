@@ -1191,14 +1191,6 @@ const rankingSummarySelect =
   `
 
 
-const hotTakeRankingSelect =
-  `
-    ${rankingSummarySelect.trim()},
-    hot_take_line,
-    hot_take_media_path
-  `
-
-
 export async function getRankingSummaries():Promise<Ranking[]>{
 
   const {
@@ -1271,7 +1263,26 @@ export async function getHotTakeRankings(
   } = await supabase
     .from("rankings")
     .select(
-      hotTakeRankingSelect
+      `
+        id,
+        title,
+        category,
+        description,
+        hero_media_url,
+        teaser_url,
+        views,
+        user_id,
+        parent_id,
+        root_id,
+        source_type,
+        created_at,
+        location_name,
+        location_city,
+        location_state,
+        location_country,
+        hot_take_line,
+        hot_take_media_path
+      `
     )
     .eq(
       "source_type",
