@@ -574,7 +574,7 @@ export default function RankingCard({
           ranking.source === "hot_take" && (
 
             <div
-              aria-label="HOT TAKE"
+              aria-label="Hot Take"
               className="
                 mt-5
               "

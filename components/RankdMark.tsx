@@ -130,7 +130,7 @@ export default function RankdMark({
             >
               {
                 isHottake
-                  ? "HOT TAKE"
+                  ? "Hot Take"
                   : "upRANK"
               }
             </span>

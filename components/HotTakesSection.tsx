@@ -56,7 +56,7 @@ export default function HotTakesSection({
         <div>
 
           <div
-            aria-label="HOT TAKE"
+            aria-label="Hot Take"
             className="
               flex
               justify-center
@@ -205,7 +205,7 @@ export default function HotTakesSection({
                         >
 
                           <div
-                            aria-label="HOT TAKE"
+                            aria-label="Hot Take"
                           >
                             <RankdMark
                               variant="hottake"

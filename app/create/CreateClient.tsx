@@ -2262,7 +2262,7 @@ export default function CreateClient(){
                 isHotTake
                   ? (
                       <div
-                        aria-label="HOT TAKE"
+                        aria-label="Hot Take"
                         className="
                           flex
                           justify-center

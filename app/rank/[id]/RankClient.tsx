@@ -1176,7 +1176,7 @@ export default function RankClient({
               {
                 isHotTake && (
                   <div
-                    aria-label="HOT TAKE"
+                    aria-label="Hot Take"
                     className="
                       mb-1
                     "
