@@ -45,6 +45,8 @@ import EditionHeader, {
 
 import RankingDescription from "@/components/RankingDescription"
 
+import RankdMark from "@/components/RankdMark"
+
 import {
   getCategoryTheme
 } from "@/utils/categoryTheme"
@@ -571,30 +573,19 @@ export default function RankingCard({
         {
           ranking.source === "hot_take" && (
 
-            <p
-
-              className={`
+            <div
+              aria-label="HOT TAKE"
+              className="
                 mt-5
-                ${theme.accent}
-                uppercase
-                tracking-[0.2em]
-                text-[9px]
-                font-black
-              `}
-
+              "
             >
 
-              <EditionMark
-                theme={
-                  edition
-                }
-              >
+              <RankdMark
+                variant="hottake"
+                size="sm"
+              />
 
-                HOT TAKE
-
-              </EditionMark>
-
-            </p>
+            </div>
 
           )
         }

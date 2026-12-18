@@ -91,6 +91,8 @@ import {
 
 import HotTakeClipRecorder from "@/components/HotTakeClipRecorder"
 
+import RankdMark from "@/components/RankdMark"
+
 
 const fieldClass =
   `
@@ -2179,30 +2181,47 @@ export default function CreateClient(){
               bleed="page"
             >
 
-              <p
-                className="
-                  text-[11px]
-                  font-black
-                  uppercase
-                  tracking-[0.22em]
-                "
-                style={{
-                  color:
-                    theme.accent
-                }}
-              >
-                <EditionMark
-                  theme={theme}
-                >
-                  {
-                    isHotTake
-                      ? "HOT TAKE"
-                      : isRerank
-                        ? "RE-RANKD"
-                        : "CREATE"
-                  }
-                </EditionMark>
-              </p>
+              {
+                isHotTake
+                  ? (
+                      <div
+                        aria-label="HOT TAKE"
+                        className="
+                          flex
+                          justify-center
+                        "
+                      >
+                        <RankdMark
+                          variant="hottake"
+                          size="lg"
+                        />
+                      </div>
+                    )
+                  : (
+                      <p
+                        className="
+                          text-[11px]
+                          font-black
+                          uppercase
+                          tracking-[0.22em]
+                        "
+                        style={{
+                          color:
+                            theme.accent
+                        }}
+                      >
+                        <EditionMark
+                          theme={theme}
+                        >
+                          {
+                            isRerank
+                              ? "RE-RANKD"
+                              : "CREATE"
+                          }
+                        </EditionMark>
+                      </p>
+                    )
+              }
 
               <h1
                 className={`

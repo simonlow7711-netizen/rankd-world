@@ -1,5 +1,5 @@
 type RankdMarkProps = {
-  variant?: "rankd" | "rerankd" | "uprankd"
+  variant?: "rankd" | "rerankd" | "uprankd" | "hottake"
   color?: string
   size?: "sm" | "md" | "lg"
   playKey?: number
@@ -19,6 +19,13 @@ export default function RankdMark({
   const isUprankd =
     variant === "uprankd"
 
+  const isHottake =
+    variant === "hottake"
+
+  const isWordMark =
+    isUprankd ||
+    isHottake
+
   const glyph =
     size === "sm"
       ? "text-[1.2rem]"
@@ -28,30 +35,48 @@ export default function RankdMark({
 
   const frame =
     size === "sm"
-      ? isUprankd
-        ? "h-8 min-w-[4.85rem] px-0.5"
-        : "h-5 w-5"
-      : size === "lg"
-        ? isUprankd
-          ? "h-16 min-w-[11rem] px-1"
-          : "h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem]"
+      ? isHottake
+        ? "h-9 min-w-[8.75rem] px-0.5"
         : isUprankd
-          ? "h-12 min-w-[8.5rem] px-1"
-          : "h-14 w-14 sm:h-16 sm:w-16"
+          ? "h-8 min-w-[4.85rem] px-0.5"
+          : "h-5 w-5"
+      : size === "lg"
+        ? isHottake
+          ? "h-[4.75rem] min-w-[16.5rem] px-1"
+          : isUprankd
+            ? "h-16 min-w-[11rem] px-1"
+            : "h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem]"
+        : isHottake
+          ? "h-14 min-w-[12.75rem] px-1"
+          : isUprankd
+            ? "h-12 min-w-[8.5rem] px-1"
+            : "h-14 w-14 sm:h-16 sm:w-16"
 
   const word =
     size === "sm"
-      ? "text-[15px]"
+      ? isHottake
+        ? "text-[1.05rem]"
+        : "text-[15px]"
       : size === "lg"
-        ? "text-4xl"
-        : "text-2xl"
+        ? isHottake
+          ? "text-5xl"
+          : "text-4xl"
+        : isHottake
+          ? "text-[2rem] sm:text-[2.35rem]"
+          : "text-2xl"
 
   const shadow =
     size === "sm"
-      ? "text-[2.75rem]"
+      ? isHottake
+        ? "text-[3.25rem]"
+        : "text-[2.75rem]"
       : size === "lg"
-        ? "text-[5.5rem]"
-        : "text-[5rem]"
+        ? isHottake
+          ? "text-[6.25rem]"
+          : "text-[5.5rem]"
+        : isHottake
+          ? "text-[5.5rem]"
+          : "text-[5rem]"
 
   return (
     <span
@@ -67,7 +92,7 @@ export default function RankdMark({
     >
 
       {
-        isUprankd && (
+        isWordMark && (
           <>
             <span
               key={playKey}
@@ -97,6 +122,7 @@ export default function RankdMark({
               className={`
                 relative
                 z-10
+                whitespace-nowrap
                 select-none
                 font-black
                 leading-none
@@ -105,14 +131,18 @@ export default function RankdMark({
                 ${word}
               `}
             >
-              upRANK
+              {
+                isHottake
+                  ? "HOT TAKE"
+                  : "upRANK"
+              }
             </span>
           </>
         )
       }
 
       {
-        !isUprankd && (
+        !isWordMark && (
           <span
             className={`
               pointer-events-none

@@ -2,6 +2,8 @@ import Link from "next/link"
 
 import TrackedLink from "@/components/TrackedLink"
 
+import RankdMark from "@/components/RankdMark"
+
 import EditionHeader, {
   EditionMark,
   EditionTitle
@@ -53,21 +55,22 @@ export default function HotTakesSection({
 
         <div>
 
-          <p
+          <div
+            aria-label="HOT TAKE"
             className="
-              text-xs
-              font-black
-              uppercase
-              tracking-[0.3em]
-              rankd-accent
+              flex
+              justify-center
             "
           >
-            HOT TAKES
-          </p>
+            <RankdMark
+              variant="hottake"
+              size="lg"
+            />
+          </div>
 
           <h2
             className="
-              mt-3
+              mt-5
               text-4xl
               font-black
               leading-none
@@ -201,24 +204,14 @@ export default function HotTakesSection({
                           bleed="tile"
                         >
 
-                          <p
-                            className="
-                              text-[11px]
-                              font-black
-                              uppercase
-                              tracking-[0.18em]
-                            "
-                            style={{
-                              color:
-                                theme.accent
-                            }}
+                          <div
+                            aria-label="HOT TAKE"
                           >
-                            <EditionMark
-                              theme={theme}
-                            >
-                              HOT TAKE
-                            </EditionMark>
-                          </p>
+                            <RankdMark
+                              variant="hottake"
+                              size="sm"
+                            />
+                          </div>
 
                           <p
                             className="

@@ -72,6 +72,8 @@ import HotTakeClip from "@/components/HotTakeClip"
 
 import UpRankdButton from "@/components/UpRankdButton"
 
+import RankdMark from "@/components/RankdMark"
+
 import {
   useItemUpranks
 } from "@/utils/uprankd"
@@ -1173,23 +1175,17 @@ export default function RankClient({
 
               {
                 isHotTake && (
-                  <p
-                    className={`
-                      text-[11px]
-                      uppercase
-                      tracking-[0.25em]
-                      font-black
-                      ${theme.accent}
-                    `}
+                  <div
+                    aria-label="HOT TAKE"
+                    className="
+                      mb-1
+                    "
                   >
-                    <EditionMark
-                      theme={
-                        theme.edition
-                      }
-                    >
-                      HOT TAKE
-                    </EditionMark>
-                  </p>
+                    <RankdMark
+                      variant="hottake"
+                      size="md"
+                    />
+                  </div>
                 )
               }
 
