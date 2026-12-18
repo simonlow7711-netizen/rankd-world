@@ -115,7 +115,7 @@ function recorderErrorMessage(
     name === "PermissionDeniedError"
   ){
 
-    return "Camera or microphone was blocked. Allow access in the address bar and try again."
+    return "RANKD needs the microphone, and the camera for video. Click the padlock beside the address, set Microphone and Camera to Allow, then tap Record again."
 
   }
 
@@ -432,6 +432,34 @@ export default function HotTakeClipRecorder({
     nextKind:ClipKind
   ){
 
+    let stream: MediaStream
+
+    try{
+
+      stream =
+        await requestHotTakeStream(
+          nextKind
+        )
+
+    }catch(
+      error
+    ){
+
+      console.error(
+        "HOT TAKE RECORDER ERROR",
+        error
+      )
+
+      setError(
+        recorderErrorMessage(
+          error
+        )
+      )
+
+      return
+
+    }
+
     setError(
       ""
     )
@@ -444,11 +472,6 @@ export default function HotTakeClipRecorder({
     )
 
     try{
-
-      const stream =
-        await requestHotTakeStream(
-          nextKind
-        )
 
       streamRef.current =
         stream
