@@ -46,6 +46,9 @@ type Props = {
   accentColor?:
     string
 
+  namesOnly?:
+    boolean
+
 }
 
 
@@ -59,7 +62,9 @@ function SortableItem({
 
   updateRankingItem,
 
-  updateRankingCommentary
+  updateRankingCommentary,
+
+  namesOnly
 
 }:{
 
@@ -83,6 +88,9 @@ function SortableItem({
       id:string,
       value:string
     ) => void
+
+  namesOnly:
+    boolean
 
 }){
 
@@ -239,6 +247,8 @@ function SortableItem({
         />
 
 
+        {
+          !namesOnly && (
         <input
           value={
             item.commentary ?? ""
@@ -271,6 +281,8 @@ function SortableItem({
             focus:placeholder:text-black/25
           "
         />
+          )
+        }
 
       </div>
 
@@ -287,7 +299,9 @@ export default function SortableRankingList({
 
   setItems,
 
-  accentColor = "#FF6B35"
+  accentColor = "#FF6B35",
+
+  namesOnly = false
 
 }:Props){
 
@@ -584,6 +598,9 @@ export default function SortableRankingList({
                   }
                   updateRankingCommentary={
                     updateRankingCommentary
+                  }
+                  namesOnly={
+                    namesOnly
                   }
                 />
 

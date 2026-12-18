@@ -4,7 +4,8 @@ import {
 
 
 import {
-  Ranking
+  Ranking,
+  rankingSourceFromType
 } from "@/types/ranking"
 
 import {
@@ -28,6 +29,58 @@ type RankingRow = {
   location_city:string | null
   location_country:string | null
   teaser_url?:string | null
+  hot_take_line?:string | null
+  hot_take_media_path?:string | null
+}
+
+
+async function attachHotTakeFields(
+  supabase:Awaited<ReturnType<typeof createSupabaseServerClient>>,
+  row:RankingRow
+):Promise<RankingRow>{
+
+  if(
+    row.source_type !== "hot_take"
+  ){
+
+    return row
+
+  }
+
+  const {
+    data,
+    error
+  } = await supabase
+    .from("rankings")
+    .select(
+      "hot_take_line, hot_take_media_path"
+    )
+    .eq(
+      "id",
+      row.id
+    )
+    .single()
+
+  if(
+    error
+    ||
+    !data
+  ){
+
+    return row
+
+  }
+
+  return {
+    ...row,
+    hot_take_line:
+      data.hot_take_line ??
+      null,
+    hot_take_media_path:
+      data.hot_take_media_path ??
+      null
+  }
+
 }
 
 
@@ -68,13 +121,15 @@ function mapRanking(
     parentId:row.parent_id,
     rootId:row.root_id,
     source:
-      row.source_type === "remix"
-        ? "remix"
-        : row.source_type === "challenge"
-          ? "challenge"
-          : row.source_type === "seed"
-            ? "seed"
-            : "community",
+      rankingSourceFromType(
+        row.source_type
+      ),
+    hotTakeLine:
+      row.hot_take_line ??
+      null,
+    hotTakeMediaPath:
+      row.hot_take_media_path ??
+      null,
     createdAt:row.created_at ?? undefined,
     views:row.views ?? 0
   }
@@ -233,9 +288,16 @@ export async function getSupabaseRankingServer(
   }
 
 
+  const rankingWithHotTake =
+    await attachHotTakeFields(
+      supabase,
+      rankingRow as RankingRow
+    )
+
+
   const ranking =
     mapRanking(
-      rankingRow as RankingRow,
+      rankingWithHotTake,
       items ?? []
     )
 

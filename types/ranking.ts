@@ -45,6 +45,54 @@ export type RankingSource =
 
   | "challenge"
 
+  | "hot_take"
+
+
+export function rankingSourceFromType(
+  sourceType:string | null | undefined
+):RankingSource{
+
+  if(
+    sourceType === "remix"
+    ||
+    sourceType === "challenge"
+    ||
+    sourceType === "seed"
+    ||
+    sourceType === "hot_take"
+  ){
+
+    return sourceType
+
+  }
+
+  return "community"
+
+}
+
+
+export function rankingSourceToType(
+  source:RankingSource | undefined
+){
+
+  if(
+    source === "remix"
+    ||
+    source === "challenge"
+    ||
+    source === "seed"
+    ||
+    source === "hot_take"
+  ){
+
+    return source
+
+  }
+
+  return "community"
+
+}
+
 
 
 
@@ -108,6 +156,12 @@ export interface Ranking {
 
 
   source?:RankingSource
+
+
+  hotTakeLine?:string | null
+
+
+  hotTakeMediaPath?:string | null
 
 
 

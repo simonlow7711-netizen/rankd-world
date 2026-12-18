@@ -4,7 +4,9 @@ import {
 
 
 import {
-  Ranking
+  Ranking,
+  rankingSourceFromType,
+  rankingSourceToType
 } from "@/types/ranking"
 
 import {
@@ -35,11 +37,62 @@ type RankingRow = {
   location_state:string | null
   location_country:string | null
   teaser_url?:string | null
+  hot_take_line?:string | null
+  hot_take_media_path?:string | null
 }
 
 
 type RankingItemSearchRow = {
   ranking_id:string
+}
+
+
+async function attachHotTakeFields(
+  row:RankingRow
+):Promise<RankingRow>{
+
+  if(
+    row.source_type !== "hot_take"
+  ){
+
+    return row
+
+  }
+
+  const {
+    data,
+    error
+  } = await supabase
+    .from("rankings")
+    .select(
+      "hot_take_line, hot_take_media_path"
+    )
+    .eq(
+      "id",
+      row.id
+    )
+    .single()
+
+  if(
+    error
+    ||
+    !data
+  ){
+
+    return row
+
+  }
+
+  return {
+    ...row,
+    hot_take_line:
+      data.hot_take_line ??
+      null,
+    hot_take_media_path:
+      data.hot_take_media_path ??
+      null
+  }
+
 }
 
 
@@ -82,13 +135,15 @@ function mapRanking(
     parentId:row.parent_id,
     rootId:row.root_id,
     source:
-      row.source_type === "remix"
-        ? "remix"
-        : row.source_type === "challenge"
-          ? "challenge"
-          : row.source_type === "seed"
-            ? "seed"
-            : "community",
+      rankingSourceFromType(
+        row.source_type
+      ),
+    hotTakeLine:
+      row.hot_take_line ??
+      null,
+    hotTakeMediaPath:
+      row.hot_take_media_path ??
+      null,
     createdAt:row.created_at ?? undefined,
     views:row.views ?? 0
   }
@@ -544,6 +599,12 @@ export async function getSupabaseRanking(
   }
 
 
+  const rankingWithHotTake =
+    await attachHotTakeFields(
+      rankingRow as RankingRow
+    )
+
+
   const {
     data:items,
     error:itemsError
@@ -582,7 +643,7 @@ export async function getSupabaseRanking(
 
   const ranking =
     mapRanking(
-      rankingRow as RankingRow,
+      rankingWithHotTake,
       items ?? []
     )
 
@@ -1130,6 +1191,14 @@ const rankingSummarySelect =
   `
 
 
+const hotTakeRankingSelect =
+  `
+    ${rankingSummarySelect.trim()},
+    hot_take_line,
+    hot_take_media_path
+  `
+
+
 export async function getRankingSummaries():Promise<Ranking[]>{
 
   const {
@@ -1187,6 +1256,64 @@ export async function getRankingSummaries():Promise<Ranking[]>{
         row,
         []
       )
+  )
+
+}
+
+
+export async function getHotTakeRankings(
+  limit = 6
+):Promise<Ranking[]>{
+
+  const {
+    data:rankingRows,
+    error:rankingError
+  } = await supabase
+    .from("rankings")
+    .select(
+      hotTakeRankingSelect
+    )
+    .eq(
+      "source_type",
+      "hot_take"
+    )
+    .order(
+      "created_at",
+      {
+        ascending:false
+      }
+    )
+    .limit(
+      limit
+    )
+
+
+  if(
+    rankingError
+  ){
+
+    console.error(
+      "HOT TAKE RANKINGS LOAD ERROR",
+      rankingError
+    )
+
+    return []
+
+  }
+
+
+  if(
+    !rankingRows
+    ||
+    rankingRows.length === 0
+  ){
+
+    return []
+
+  }
+
+  return attachRankingItems(
+    rankingRows as RankingRow[]
   )
 
 }
@@ -1374,13 +1501,21 @@ export async function createSupabaseRanking(
         parent_id:ranking.parentId,
         root_id:ranking.rootId,
         source_type:
-          ranking.source === "remix"
-            ? "remix"
-            : ranking.source === "challenge"
-              ? "challenge"
-              : ranking.source === "seed"
-                ? "seed"
-                : "community",
+          rankingSourceToType(
+            ranking.source
+          ),
+        ...(
+          ranking.source === "hot_take"
+            ? {
+                hot_take_line:
+                  ranking.hotTakeLine?.trim() ||
+                  null,
+                hot_take_media_path:
+                  ranking.hotTakeMediaPath?.trim() ||
+                  null
+              }
+            : {}
+        ),
 
         location_name:
           ranking.location?.name ??

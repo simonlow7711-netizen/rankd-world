@@ -11,6 +11,7 @@ import {
 } from "@/utils/photoRankds"
 
 import {
+  getHotTakeRankings,
   getRankingSitemapEntries,
   getRankingSummaries
 } from "@/utils/supabaseRankings"
@@ -49,6 +50,19 @@ export const getCachedPublishedPhotoRankds =
     getPublishedPhotoRankds,
     [
       "published-photo-rankds"
+    ],
+    listingCache
+  )
+
+
+export const getCachedHotTakeRankings =
+  unstable_cache(
+    () =>
+      getHotTakeRankings(
+        6
+      ),
+    [
+      "hot-take-rankings"
     ],
     listingCache
   )

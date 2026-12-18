@@ -68,6 +68,8 @@ import ShareButton from "@/components/ShareButton"
 
 import RevealTopCover from "@/components/RevealTopCover"
 
+import HotTakeClip from "@/components/HotTakeClip"
+
 import UpRankdButton from "@/components/UpRankdButton"
 
 import {
@@ -677,7 +679,11 @@ export default function RankClient({
         ranking.id
       )}&rootId=${encodeURIComponent(
         rootId
-      )}`
+      )}${
+        ranking.source === "hot_take"
+          ? "&type=hot-take"
+          : ""
+      }`
     )
 
   }
@@ -856,6 +862,12 @@ export default function RankClient({
   const displayRanking =
     originalRanking ??
     ranking
+
+  const isHotTake =
+    displayRanking.source === "hot_take"
+
+  const isPerspectiveHotTake =
+    ranking.source === "hot_take"
 
 
   const category =
@@ -1220,7 +1232,9 @@ export default function RankClient({
                   displayDescription
                 }
                 mediaUrl={
-                  displayRanking.mediaUrl
+                  isHotTake
+                    ? null
+                    : displayRanking.mediaUrl
                 }
                 name={
                   displayTitle
@@ -1578,6 +1592,7 @@ export default function RankClient({
 
 
                             {
+                              !isHotTake &&
                               item.commentary?.trim() && (
                                 <p
                                   className="
@@ -1599,6 +1614,28 @@ export default function RankClient({
                             }
 
 
+                            {
+                              item.position === 1 &&
+                              isHotTake && (
+                                <HotTakeClip
+                                  rankingId={
+                                    displayRanking.id
+                                  }
+                                  line={
+                                    displayRanking.hotTakeLine
+                                  }
+                                  hasClip={
+                                    Boolean(
+                                      displayRanking.hotTakeMediaPath
+                                    )
+                                  }
+                                />
+                              )
+                            }
+
+
+                            {
+                              !isHotTake && (
                             <EntryEmbeds
                               url={
                                 item.externalUrl
@@ -1607,6 +1644,8 @@ export default function RankClient({
                                 item.name
                               }
                             />
+                              )
+                            }
 
                             <UpRankdButton
                               count={
@@ -1642,6 +1681,8 @@ export default function RankClient({
 
                     if (
                       item.position === 1
+                      &&
+                      !isHotTake
                     ) {
 
                       return (
@@ -2080,6 +2121,7 @@ export default function RankClient({
 
 
                               {
+                                !isPerspectiveHotTake &&
                                 item.commentary?.trim() && (
                                   <p
                                     className="
@@ -2101,6 +2143,28 @@ export default function RankClient({
                               }
 
 
+                              {
+                                item.position === 1 &&
+                                isPerspectiveHotTake && (
+                                  <HotTakeClip
+                                    rankingId={
+                                      ranking.id
+                                    }
+                                    line={
+                                      ranking.hotTakeLine
+                                    }
+                                    hasClip={
+                                      Boolean(
+                                        ranking.hotTakeMediaPath
+                                      )
+                                    }
+                                  />
+                                )
+                              }
+
+
+                              {
+                                !isPerspectiveHotTake && (
                               <EntryEmbeds
                                 url={
                                   item.externalUrl
@@ -2109,6 +2173,8 @@ export default function RankClient({
                                   item.name
                                 }
                               />
+                                )
+                              }
 
                               <UpRankdButton
                                 count={
@@ -2142,6 +2208,8 @@ export default function RankClient({
 
                           if (
                             item.position === 1
+                            &&
+                            !isPerspectiveHotTake
                           ) {
 
                             return (

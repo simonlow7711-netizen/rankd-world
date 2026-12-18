@@ -84,6 +84,13 @@ import {
   trackEvent
 } from "@/utils/analytics"
 
+import {
+  hotTakeLineValid,
+  hotTakeWords
+} from "@/utils/hotTake"
+
+import HotTakeClipRecorder from "@/components/HotTakeClipRecorder"
+
 
 const fieldClass =
   `
@@ -189,8 +196,28 @@ export default function CreateClient(){
   const [parentRanking,setParentRanking] =
     useState<Ranking | null>(null)
 
+  const [hotTakeLine,setHotTakeLine] =
+    useState("")
+
+  const [hotTakeClip,setHotTakeClip] =
+    useState<Blob | null>(
+      null
+    )
+
+  const [hotTakeClipKind,setHotTakeClipKind] =
+    useState<"audio" | "video" | null>(
+      null
+    )
+
   const hasLoadedParent =
     useRef(false)
+
+  const isHotTake =
+    searchParams.get(
+      "type"
+    ) === "hot-take"
+    ||
+    parentRanking?.source === "hot_take"
 
 
   useEffect(
@@ -636,6 +663,24 @@ export default function CreateClient(){
     }
 
 
+    if(
+      isHotTake
+      &&
+      !hotTakeClip
+      &&
+      !hotTakeLineValid(
+        hotTakeLine
+      )
+    ){
+
+      setError(
+        "The #1 line can be at most seven words."
+      )
+
+      return false
+    }
+
+
     return true
 
   }
@@ -651,6 +696,17 @@ export default function CreateClient(){
     if(
       !validateRanking()
     ){
+
+      return
+
+    }
+
+
+    if(
+      isHotTake
+    ){
+
+      void handleCreate()
 
       return
 
@@ -802,6 +858,8 @@ export default function CreateClient(){
 
 
     if(
+      !isHotTake
+      &&
       !validateLinks()
     ){
 
@@ -869,8 +927,19 @@ export default function CreateClient(){
         description.trim(),
 
       mediaUrl:
-        mediaUrl.trim()
-          ? mediaUrl.trim()
+        isHotTake
+          ? null
+          : mediaUrl.trim()
+            ? mediaUrl.trim()
+            : null,
+
+      hotTakeLine:
+        isHotTake
+        &&
+        !hotTakeClip
+        &&
+        hotTakeLine.trim()
+          ? hotTakeLine.trim()
           : null,
 
       items:
@@ -895,14 +964,18 @@ export default function CreateClient(){
 
               
               externalUrl:
-                item.externalUrl?.trim()
-                  ? item.externalUrl.trim()
-                  : undefined,
+                isHotTake
+                  ? undefined
+                  : item.externalUrl?.trim()
+                    ? item.externalUrl.trim()
+                    : undefined,
 
               commentary:
-                item.commentary?.trim()
-                  ? item.commentary.trim()
-                  : undefined
+                isHotTake
+                  ? undefined
+                  : item.commentary?.trim()
+                    ? item.commentary.trim()
+                    : undefined
 
 
             })
@@ -915,9 +988,11 @@ export default function CreateClient(){
         0,
 
       source:
-        parentRanking
-          ? "remix"
-          : "community",
+        isHotTake
+          ? "hot_take"
+          : parentRanking
+            ? "remix"
+            : "community",
 
       parentId:
         finalParentId,
@@ -1012,6 +1087,53 @@ export default function CreateClient(){
       createdRanking.id
 
 
+    if(
+      isHotTake
+      &&
+      hotTakeClip
+    ){
+
+      const clipForm =
+        new FormData()
+
+      clipForm.append(
+        "rankingId",
+        publishedRankingId
+      )
+
+      clipForm.append(
+        "file",
+        hotTakeClip,
+        hotTakeClipKind === "audio"
+          ? "clip.webm"
+          : "clip.webm"
+      )
+
+      const clipResponse =
+        await fetch(
+          "/api/hot-take-clip",
+          {
+            method:
+              "POST",
+            body:
+              clipForm
+          }
+        )
+
+      if(
+        !clipResponse.ok
+      ){
+
+        console.error(
+          "HOT TAKE CLIP PUBLISH ERROR",
+          await clipResponse.text()
+        )
+
+      }
+
+    }
+
+
     const publishedRanking:Ranking = {
 
       ...ranking,
@@ -1040,6 +1162,8 @@ export default function CreateClient(){
           async () => {
 
             if(
+              isHotTake
+              ||
               !parentRanking?.creatorId
               ||
               parentRanking.creatorId === user.id
@@ -2071,9 +2195,11 @@ export default function CreateClient(){
                   theme={theme}
                 >
                   {
-                    isRerank
-                      ? "RE-RANKD"
-                      : "CREATE"
+                    isHotTake
+                      ? "HOT TAKE"
+                      : isRerank
+                        ? "RE-RANKD"
+                        : "CREATE"
                   }
                 </EditionMark>
               </p>
@@ -2095,9 +2221,11 @@ export default function CreateClient(){
                   theme={theme}
                 >
                   {
-                    isRerank
-                      ? "Rank it differently"
-                      : "Make your choices"
+                    isHotTake
+                      ? "Drop a hot take"
+                      : isRerank
+                        ? "Rank it differently"
+                        : "Make your choices"
                   }
                 </EditionTitle>
               </h1>
@@ -2118,9 +2246,11 @@ export default function CreateClient(){
               "
             >
               {
-                isRerank
-                  ? "Start with the existing choices. Change the order to make it yours."
-                  : "Seven choices. One order. Your opinion."
+                isHotTake
+                  ? "Seven names. No links. No commentary. Optional seven words or seven seconds for #1."
+                  : isRerank
+                    ? "Start with the existing choices. Change the order to make it yours."
+                    : "Seven choices. One order. Your opinion."
               }
             </p>
 
@@ -2417,6 +2547,8 @@ export default function CreateClient(){
             </div>
 
 
+            {
+              !isHotTake && (
             <div
               className="
                 sm:col-span-2
@@ -2465,6 +2597,8 @@ export default function CreateClient(){
               }
 
             </div>
+              )
+            }
 
           </div>
 
@@ -2532,7 +2666,11 @@ export default function CreateClient(){
                 text-black/45
               "
             >
-              Put them in the order you believe.
+              {
+                isHotTake
+                  ? "Names only. Drag to set the order."
+                  : "Put them in the order you believe."
+              }
             </p>
 
             <div
@@ -2558,9 +2696,149 @@ export default function CreateClient(){
                 accentColor={
                   theme.accent
                 }
+                namesOnly={
+                  isHotTake
+                }
               />
 
             </div>
+
+            {
+              isHotTake && (
+                <div
+                  className="
+                    mt-8
+                    rounded-[28px]
+                    border
+                    border-black
+                    px-4
+                    py-5
+                    text-center
+                    sm:px-6
+                  "
+                >
+
+                  <p
+                    className="
+                      text-[10px]
+                      font-black
+                      uppercase
+                      tracking-[0.18em]
+                      text-black/45
+                    "
+                  >
+                    Optional · #1 only
+                  </p>
+
+                  <p
+                    className="
+                      mt-2
+                      text-sm
+                      font-medium
+                      text-black/50
+                    "
+                  >
+                    Seven words, or seven seconds. Not both.
+                  </p>
+
+                  <label
+                    htmlFor="hot-take-line"
+                    className={`
+                      ${labelClass}
+                      mt-5
+                    `}
+                  >
+                    Seven words for #1
+                  </label>
+
+                  <input
+                    id="hot-take-line"
+                    value={
+                      hotTakeLine
+                    }
+                    onChange={
+                      event => {
+
+                        setHotTakeLine(
+                          event.target.value
+                        )
+
+                        if(
+                          event.target.value.trim()
+                        ){
+
+                          setHotTakeClip(
+                            null
+                          )
+
+                          setHotTakeClipKind(
+                            null
+                          )
+
+                        }
+
+                      }
+                    }
+                    placeholder="Why this is number one"
+                    className={`
+                      ${fieldClass}
+                      text-center
+                      text-sm
+                      font-medium
+                    `}
+                  />
+
+                  <p
+                    className="
+                      mt-2
+                      text-xs
+                      font-medium
+                      text-black/35
+                    "
+                  >
+                    {
+                      `${hotTakeWords(hotTakeLine).length} / 7 words`
+                    }
+                  </p>
+
+                  <HotTakeClipRecorder
+                    clip={
+                      hotTakeClip
+                    }
+                    kind={
+                      hotTakeClipKind
+                    }
+                    onChange={
+                      (
+                        nextClip,
+                        nextKind
+                      ) => {
+
+                        setHotTakeClip(
+                          nextClip
+                        )
+
+                        setHotTakeClipKind(
+                          nextKind
+                        )
+
+                        if(
+                          nextClip
+                        ){
+
+                          setHotTakeLine(
+                            ""
+                          )
+
+                        }
+
+                      }
+                    }
+                  />
+
+                </div>
+              )
+            }
 
           </div>
 
@@ -2632,13 +2910,19 @@ export default function CreateClient(){
                 text-black/40
               "
             >
-              You can add links to your choices on the next step.
+              {
+                isHotTake
+                  ? "Publish the list as it stands."
+                  : "You can add links to your choices on the next step."
+              }
             </p>
 
             <button
               type="button"
               onClick={
-                handleContinueToLinks
+                isHotTake
+                  ? handleCreate
+                  : handleContinueToLinks
               }
               disabled={
                 saving
@@ -2656,7 +2940,15 @@ export default function CreateClient(){
                 disabled:opacity-50
               "
             >
-              Continue · Add links
+              {
+                saving
+                  ? "Creating..."
+                  : isHotTake
+                    ? isRerank
+                      ? "Publish hot take"
+                      : "Publish hot take"
+                    : "Continue · Add links"
+              }
             </button>
 
           </div>

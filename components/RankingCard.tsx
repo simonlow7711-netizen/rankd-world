@@ -455,7 +455,11 @@ export default function RankingCard({
 
         rootId
 
-      )}`
+      )}${
+        ranking.source === "hot_take"
+          ? "&type=hot-take"
+          : ""
+      }`
 
     )
 

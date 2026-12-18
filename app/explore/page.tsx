@@ -6,6 +6,7 @@ import Link from "next/link"
 
 
 import {
+  getCachedHotTakeRankings,
   getCachedPublishedPhotoRankds,
   getCachedRankingSummaries,
   getCachedRecentAnalyticsEvents
@@ -23,6 +24,8 @@ import RankingCard from "@/components/RankingCard"
 import DailyRankd from "@/components/DailyRankd"
 
 import LinkdSection from "@/components/LinkdSection"
+
+import HotTakesSection from "@/components/HotTakesSection"
 
 import PageSignal from "@/components/PageSignal"
 
@@ -132,12 +135,14 @@ export default async function ExplorePage() {
   const [
     rankingSummaries,
     photoRankds,
-    recentEvents
+    recentEvents,
+    hotTakes
   ] =
     await Promise.all([
       getCachedRankingSummaries(),
       getCachedPublishedPhotoRankds(),
-      getCachedRecentAnalyticsEvents()
+      getCachedRecentAnalyticsEvents(),
+      getCachedHotTakeRankings()
     ])
 
   const dailyRankd =
@@ -155,10 +160,15 @@ export default async function ExplorePage() {
 
 
   const latestSummaries =
-    rankingSummaries.slice(
-      0,
-      6
-    )
+    rankingSummaries
+      .filter(
+        ranking =>
+          ranking.source !== "hot_take"
+      )
+      .slice(
+        0,
+        6
+      )
 
 
   const trendingSummaries =
@@ -351,6 +361,13 @@ export default async function ExplorePage() {
             />
           )
         }
+
+
+        <HotTakesSection
+          rankings={
+            hotTakes
+          }
+        />
 
 
         <section
