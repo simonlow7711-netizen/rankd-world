@@ -75,7 +75,7 @@ export default function HotTakesSection({
               md:text-6xl
             "
           >
-            Seven names. One order.
+            Seven names. One take.
           </h2>
 
           <p
@@ -88,7 +88,7 @@ export default function HotTakesSection({
               md:text-lg
             "
           >
-            No links. No commentary. Just the list.
+            No links. No commentary. The list, plus why it is right.
           </p>
 
           <Link
@@ -144,9 +144,6 @@ export default function HotTakesSection({
                           a.position -
                           b.position
                       )
-
-                  const first =
-                    ordered[0]
 
                   const line =
                     ranking.hotTakeLine?.trim()
@@ -273,6 +270,23 @@ export default function HotTakesSection({
 
                         </EditionHeader>
 
+                        {
+                          line && (
+                            <p
+                              className="
+                                mt-4
+                                text-sm
+                                font-black
+                                italic
+                                leading-snug
+                                tracking-[-0.02em]
+                              "
+                            >
+                              {line}
+                            </p>
+                          )
+                        }
+
                         <ol
                           className="
                             mt-4
@@ -311,24 +325,6 @@ export default function HotTakesSection({
                                     }
                                   </span>
                                   {item.name}
-                                  {
-                                    item.position === 1 &&
-                                    line &&
-                                    first && (
-                                      <span
-                                        className="
-                                          mt-1
-                                          block
-                                          text-xs
-                                          font-medium
-                                          italic
-                                          text-black/50
-                                        "
-                                      >
-                                        {line}
-                                      </span>
-                                    )
-                                  }
                                 </li>
                               )
                             )

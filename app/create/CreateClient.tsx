@@ -674,7 +674,7 @@ export default function CreateClient(){
     ){
 
       setError(
-        "The #1 line can be at most seven words."
+        "The take can be at most seven words."
       )
 
       return false
@@ -2247,7 +2247,7 @@ export default function CreateClient(){
             >
               {
                 isHotTake
-                  ? "Seven names. No links. No commentary. Optional seven words or seven seconds for #1."
+                  ? "Seven names. One take. No links. No commentary."
                   : isRerank
                     ? "Start with the existing choices. Change the order to make it yours."
                     : "Seven choices. One order. Your opinion."
@@ -2548,6 +2548,122 @@ export default function CreateClient(){
 
 
             {
+              isHotTake && (
+                <div
+                  className="
+                    sm:col-span-2
+                  "
+                >
+
+                  <label
+                    htmlFor="hot-take-line"
+                    className={labelClass}
+                  >
+                    The take
+                  </label>
+
+                  <p
+                    className="
+                      mb-3
+                      text-sm
+                      font-medium
+                      text-black/50
+                    "
+                  >
+                    Seven words, or seven seconds. Not both.
+                  </p>
+
+                  <input
+                    id="hot-take-line"
+                    value={
+                      hotTakeLine
+                    }
+                    onChange={
+                      event => {
+
+                        setHotTakeLine(
+                          event.target.value
+                        )
+
+                        if(
+                          event.target.value.trim()
+                        ){
+
+                          setHotTakeClip(
+                            null
+                          )
+
+                          setHotTakeClipKind(
+                            null
+                          )
+
+                        }
+
+                      }
+                    }
+                    placeholder="Why this list is right"
+                    className={`
+                      ${fieldClass}
+                      text-center
+                      text-sm
+                      font-medium
+                    `}
+                  />
+
+                  <p
+                    className="
+                      mt-2
+                      text-xs
+                      font-medium
+                      text-black/35
+                    "
+                  >
+                    {
+                      `${hotTakeWords(hotTakeLine).length} / 7 words`
+                    }
+                  </p>
+
+                  <HotTakeClipRecorder
+                    clip={
+                      hotTakeClip
+                    }
+                    kind={
+                      hotTakeClipKind
+                    }
+                    onChange={
+                      (
+                        nextClip,
+                        nextKind
+                      ) => {
+
+                        setHotTakeClip(
+                          nextClip
+                        )
+
+                        setHotTakeClipKind(
+                          nextKind
+                        )
+
+                        if(
+                          nextClip
+                        ){
+
+                          setHotTakeLine(
+                            ""
+                          )
+
+                        }
+
+                      }
+                    }
+                  />
+
+                </div>
+              )
+            }
+
+
+            {
               !isHotTake && (
             <div
               className="
@@ -2702,143 +2818,6 @@ export default function CreateClient(){
               />
 
             </div>
-
-            {
-              isHotTake && (
-                <div
-                  className="
-                    mt-8
-                    rounded-[28px]
-                    border
-                    border-black
-                    px-4
-                    py-5
-                    text-center
-                    sm:px-6
-                  "
-                >
-
-                  <p
-                    className="
-                      text-[10px]
-                      font-black
-                      uppercase
-                      tracking-[0.18em]
-                      text-black/45
-                    "
-                  >
-                    Optional · #1 only
-                  </p>
-
-                  <p
-                    className="
-                      mt-2
-                      text-sm
-                      font-medium
-                      text-black/50
-                    "
-                  >
-                    Seven words, or seven seconds. Not both.
-                  </p>
-
-                  <label
-                    htmlFor="hot-take-line"
-                    className={`
-                      ${labelClass}
-                      mt-5
-                    `}
-                  >
-                    Seven words for #1
-                  </label>
-
-                  <input
-                    id="hot-take-line"
-                    value={
-                      hotTakeLine
-                    }
-                    onChange={
-                      event => {
-
-                        setHotTakeLine(
-                          event.target.value
-                        )
-
-                        if(
-                          event.target.value.trim()
-                        ){
-
-                          setHotTakeClip(
-                            null
-                          )
-
-                          setHotTakeClipKind(
-                            null
-                          )
-
-                        }
-
-                      }
-                    }
-                    placeholder="Why this is number one"
-                    className={`
-                      ${fieldClass}
-                      text-center
-                      text-sm
-                      font-medium
-                    `}
-                  />
-
-                  <p
-                    className="
-                      mt-2
-                      text-xs
-                      font-medium
-                      text-black/35
-                    "
-                  >
-                    {
-                      `${hotTakeWords(hotTakeLine).length} / 7 words`
-                    }
-                  </p>
-
-                  <HotTakeClipRecorder
-                    clip={
-                      hotTakeClip
-                    }
-                    kind={
-                      hotTakeClipKind
-                    }
-                    onChange={
-                      (
-                        nextClip,
-                        nextKind
-                      ) => {
-
-                        setHotTakeClip(
-                          nextClip
-                        )
-
-                        setHotTakeClipKind(
-                          nextKind
-                        )
-
-                        if(
-                          nextClip
-                        ){
-
-                          setHotTakeLine(
-                            ""
-                          )
-
-                        }
-
-                      }
-                    }
-                  />
-
-                </div>
-              )
-            }
 
           </div>
 

@@ -18,25 +18,47 @@ export default function HotTakeClip({
     line?.trim() ??
     ""
 
+  if(
+    !trimmedLine &&
+    !hasClip
+  ){
+
+    return null
+
+  }
+
   return (
 
     <div
       className="
-        mt-3
-        text-left
+        mt-8
+        max-w-2xl
       "
     >
+
+      <p
+        className="
+          text-[10px]
+          font-black
+          uppercase
+          tracking-[0.18em]
+          text-black/45
+        "
+      >
+        The take
+      </p>
 
       {
         trimmedLine && (
           <p
             className="
-              text-sm
-              font-medium
+              mt-2
+              text-xl
+              font-black
               italic
-              leading-relaxed
-              text-black/65
-              md:text-base
+              leading-snug
+              tracking-[-0.03em]
+              md:text-2xl
             "
           >
             {trimmedLine}
@@ -54,7 +76,7 @@ export default function HotTakeClip({
                 `hot-take-clip-${rankingId}`
               }
               className="
-                mt-3
+                mt-4
                 rounded-full
                 border
                 border-black

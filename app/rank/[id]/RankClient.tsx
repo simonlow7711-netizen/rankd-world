@@ -1254,6 +1254,25 @@ export default function RankClient({
               />
 
 
+              {
+                isHotTake && (
+                  <HotTakeClip
+                    rankingId={
+                      displayRanking.id
+                    }
+                    line={
+                      displayRanking.hotTakeLine
+                    }
+                    hasClip={
+                      Boolean(
+                        displayRanking.hotTakeMediaPath
+                      )
+                    }
+                  />
+                )
+              }
+
+
               <div
                 className="
                   mt-7
@@ -1610,26 +1629,6 @@ export default function RankClient({
                                     }
                                   />
                                 </p>
-                              )
-                            }
-
-
-                            {
-                              item.position === 1 &&
-                              isHotTake && (
-                                <HotTakeClip
-                                  rankingId={
-                                    displayRanking.id
-                                  }
-                                  line={
-                                    displayRanking.hotTakeLine
-                                  }
-                                  hasClip={
-                                    Boolean(
-                                      displayRanking.hotTakeMediaPath
-                                    )
-                                  }
-                                />
                               )
                             }
 
@@ -2047,6 +2046,34 @@ export default function RankClient({
                   </h3>
 
 
+                  {
+                    isPerspectiveHotTake && (
+                      <div
+                        className="
+                          mx-auto
+                          mt-2
+                          max-w-2xl
+                          text-left
+                        "
+                      >
+                        <HotTakeClip
+                          rankingId={
+                            ranking.id
+                          }
+                          line={
+                            ranking.hotTakeLine
+                          }
+                          hasClip={
+                            Boolean(
+                              ranking.hotTakeMediaPath
+                            )
+                          }
+                        />
+                      </div>
+                    )
+                  }
+
+
                   <div
                     className="
                       mt-8
@@ -2139,26 +2166,6 @@ export default function RankClient({
                                       }
                                     />
                                   </p>
-                                )
-                              }
-
-
-                              {
-                                item.position === 1 &&
-                                isPerspectiveHotTake && (
-                                  <HotTakeClip
-                                    rankingId={
-                                      ranking.id
-                                    }
-                                    line={
-                                      ranking.hotTakeLine
-                                    }
-                                    hasClip={
-                                      Boolean(
-                                        ranking.hotTakeMediaPath
-                                      )
-                                    }
-                                  />
                                 )
                               }
 
