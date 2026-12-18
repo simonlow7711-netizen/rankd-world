@@ -26,6 +26,60 @@ type HotTakeClipRecorderProps = {
 }
 
 
+function errorName(
+  error: unknown
+){
+
+  if(
+    error
+    &&
+    typeof error === "object"
+    &&
+    "name" in error
+    &&
+    typeof error.name === "string"
+  ){
+
+    return error.name
+
+  }
+
+  return ""
+
+}
+
+
+function errorText(
+  error: unknown
+){
+
+  if(
+    typeof error === "string"
+  ){
+
+    return error
+
+  }
+
+  if(
+    error
+    &&
+    typeof error === "object"
+    &&
+    "message" in error
+    &&
+    typeof error.message === "string"
+  ){
+
+    return error.message
+
+  }
+
+  return ""
+
+}
+
+
 function recorderErrorMessage(
   error: unknown
 ){
@@ -42,71 +96,86 @@ function recorderErrorMessage(
 
   if(
     typeof MediaRecorder === "undefined"
+    ||
+    !navigator.mediaDevices?.getUserMedia
   ){
 
     return "This browser cannot record a 7s clip."
 
   }
 
+  const name =
+    errorName(
+      error
+    )
+
   if(
-    error instanceof DOMException
+    name === "NotAllowedError"
+    ||
+    name === "PermissionDeniedError"
   ){
 
-    if(
-      error.name === "NotAllowedError"
-      ||
-      error.name === "PermissionDeniedError"
-    ){
+    return "Camera or microphone was blocked. Allow access in the address bar and try again."
 
-      return "Camera or microphone was blocked. Allow both in the address bar and try again."
+  }
 
-    }
+  if(
+    name === "NotFoundError"
+    ||
+    name === "DevicesNotFoundError"
+  ){
 
-    if(
-      error.name === "NotFoundError"
-      ||
-      error.name === "DevicesNotFoundError"
-    ){
+    return "No camera or microphone found."
 
-      return "No camera or microphone found."
+  }
 
-    }
+  if(
+    name === "NotReadableError"
+    ||
+    name === "TrackStartError"
+  ){
 
-    if(
-      error.name === "NotReadableError"
-      ||
-      error.name === "TrackStartError"
-    ){
+    return "Camera or microphone is already in use by another app."
 
-      return "Camera or microphone is already in use by another app."
+  }
 
-    }
+  if(
+    name === "OverconstrainedError"
+    ||
+    name === "ConstraintNotSatisfiedError"
+  ){
 
-    if(
-      error.name === "OverconstrainedError"
-      ||
-      error.name === "ConstraintNotSatisfiedError"
-    ){
+    return "This camera could not start. Try audio, or another camera."
 
-      return "This camera could not start. Try again, or use audio."
+  }
 
-    }
+  if(
+    name === "NotSupportedError"
+  ){
 
-    if(
-      error.name === "NotSupportedError"
-    ){
+    return "This browser cannot record a 7s clip."
 
-      return "This browser cannot record a 7s clip."
+  }
 
-    }
+  const detail =
+    [
+      name,
+      errorText(
+        error
+      )
+    ]
+      .filter(
+        Boolean
+      )
+      .join(
+        ": "
+      )
 
-    if(
-      error.message.trim()
-    ){
+  if(
+    detail
+  ){
 
-      return error.message
-
-    }
+    return `Could not start the recorder. ${detail}`
 
   }
 
@@ -130,83 +199,19 @@ async function requestHotTakeStream(
 
   }
 
-  const attempts: MediaStreamConstraints[] =
+  return navigator.mediaDevices.getUserMedia(
     kind === "video"
-      ? [
-          {
-            audio: true,
-            video: {
-              facingMode: "user"
-            }
-          },
-          {
-            audio: true,
-            video: true
-          }
-        ]
-      : [
-          {
-            audio: true,
-            video: {
-              facingMode: "user"
-            }
-          },
-          {
-            audio: true,
-            video: true
-          },
-          {
-            audio: true,
-            video: false
-          }
-        ]
-
-  let lastError: unknown =
-    null
-
-  for(
-    const constraints of attempts
-  ){
-
-    try{
-
-      const stream =
-        await navigator.mediaDevices.getUserMedia(
-          constraints
-        )
-
-      if(
-        kind === "audio"
-      ){
-
-        stream.getVideoTracks().forEach(
-          track => {
-
-            track.stop()
-
-            stream.removeTrack(
-              track
-            )
-
-          }
-        )
-
-      }
-
-      return stream
-
-    }catch(
-      error
-    ){
-
-      lastError =
-        error
-
-    }
-
-  }
-
-  throw lastError
+      ? {
+          audio:
+            true,
+          video:
+            true
+        }
+      : {
+          audio:
+            true
+        }
+  )
 
 }
 
@@ -219,35 +224,46 @@ function createHotTakeRecorder(
   const types =
     kind === "video"
       ? [
-          "video/webm;codecs=vp9,opus",
+          "video/mp4",
           "video/webm;codecs=vp8,opus",
-          "video/webm",
-          "video/mp4"
+          "video/webm"
         ]
       : [
+          "audio/mp4",
           "audio/webm;codecs=opus",
-          "audio/webm",
-          "audio/mp4"
+          "audio/webm"
         ]
 
   const mimeType =
-    types.find(
-      type =>
-        MediaRecorder.isTypeSupported(
-          type
+    typeof MediaRecorder.isTypeSupported === "function"
+      ? types.find(
+          type =>
+            MediaRecorder.isTypeSupported(
+              type
+            )
         )
+      : undefined
+
+  try{
+
+    return mimeType
+      ? new MediaRecorder(
+          stream,
+          {
+            mimeType
+          }
+        )
+      : new MediaRecorder(
+          stream
+        )
+
+  }catch{
+
+    return new MediaRecorder(
+      stream
     )
 
-  return mimeType
-    ? new MediaRecorder(
-        stream,
-        {
-          mimeType
-        }
-      )
-    : new MediaRecorder(
-        stream
-      )
+  }
 
 }
 
@@ -503,7 +519,9 @@ export default function HotTakeClipRecorder({
 
         }
 
-      recorder.start()
+      recorder.start(
+        100
+      )
 
       setRemainingMs(
         HOT_TAKE_CLIP_MS
