@@ -147,7 +147,10 @@ export default function EditionHeader({
 
         <div
           className="
+            flex
+            min-h-full
             min-w-0
+            flex-col
             [container-type:inline-size]
             px-4
             py-5

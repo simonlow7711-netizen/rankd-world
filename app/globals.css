@@ -266,6 +266,33 @@ button {
 }
 
 
+.hot-take-seven {
+  color: #FF6B35;
+  opacity: 0.55;
+  overflow: visible;
+}
+
+.hot-take-seven-flame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  background-image: linear-gradient(
+    to top,
+    #FF6B35 0%,
+    #FF6B35 42%,
+    #FF9A3A 68%,
+    #FFD36A 86%,
+    #FFF4C8 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 -2px 3px rgba(255, 244, 200, 0.95))
+    drop-shadow(0 -6px 10px rgba(255, 107, 53, 0.55));
+}
+
 @media (prefers-reduced-motion: reduce) {
   .uprankd-shadow-play {
     animation: none;

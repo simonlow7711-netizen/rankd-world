@@ -1168,30 +1168,17 @@ export default function RankClient({
 
             <div
               className="
+                flex
+                h-full
+                min-h-full
                 w-full
                 min-w-0
+                flex-col
               "
             >
 
-              {
-                isHotTake && (
-                  <div
-                    aria-label="Hot Take"
-                    className="
-                      mb-1
-                    "
-                  >
-                    <RankdMark
-                      variant="hottake"
-                      size="md"
-                    />
-                  </div>
-                )
-              }
-
               <p
                 className={`
-                  ${isHotTake ? "mt-3" : ""}
                   text-[11px]
                   uppercase
                   tracking-[0.25em]
@@ -1234,6 +1221,26 @@ export default function RankClient({
                   {displayTitle}
                 </EditionTitle>
               </h1>
+
+              {
+                isHotTake && (
+                  <div
+                    aria-label="Hot Take"
+                    className="
+                      mt-6
+                      flex
+                      flex-1
+                      items-end
+                      justify-end
+                    "
+                  >
+                    <RankdMark
+                      variant="hottake"
+                      size="lg"
+                    />
+                  </div>
+                )
+              }
 
             </div>
 

@@ -570,35 +570,10 @@ export default function RankingCard({
         }
 
 
-        {
-          ranking.source === "hot_take" && (
-
-            <div
-              aria-label="Hot Take"
-              className="
-                mt-5
-              "
-            >
-
-              <RankdMark
-                variant="hottake"
-                size="sm"
-              />
-
-            </div>
-
-          )
-        }
-
-
         <p
 
           className={`
-            ${
-              ranking.source === "hot_take"
-                ? "mt-3"
-                : "mt-5"
-            }
+            mt-5
             ${theme.accent}
             uppercase
             tracking-[0.2em]
@@ -655,6 +630,30 @@ export default function RankingCard({
           </EditionTitle>
 
         </h3>
+
+        {
+          ranking.source === "hot_take" && (
+
+            <div
+              aria-label="Hot Take"
+              className="
+                mt-4
+                flex
+                flex-1
+                items-end
+                justify-end
+              "
+            >
+
+              <RankdMark
+                variant="hottake"
+                size="md"
+              />
+
+            </div>
+
+          )
+        }
 
         </EditionHeader>
 

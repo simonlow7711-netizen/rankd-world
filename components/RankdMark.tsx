@@ -36,18 +36,18 @@ export default function RankdMark({
   const frame =
     size === "sm"
       ? isHottake
-        ? "h-9 min-w-[8.75rem] px-0.5"
+        ? "h-9 px-0.5"
         : isUprankd
           ? "h-8 min-w-[4.85rem] px-0.5"
           : "h-5 w-5"
       : size === "lg"
         ? isHottake
-          ? "h-[4.75rem] min-w-[16.5rem] px-1"
+          ? "h-[4.75rem] px-1"
           : isUprankd
             ? "h-16 min-w-[11rem] px-1"
             : "h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem]"
         : isHottake
-          ? "h-14 min-w-[12.75rem] px-1"
+          ? "h-14 px-1"
           : isUprankd
             ? "h-12 min-w-[8.5rem] px-1"
             : "h-14 w-14 sm:h-16 sm:w-16"
@@ -96,18 +96,39 @@ export default function RankdMark({
                 -translate-x-1/2
                 -translate-y-1/2
                 select-none
+                overflow-visible
                 font-black
                 leading-none
                 tracking-[-0.16em]
                 ${shadow}
-                ${playKey > 0 ? "uprankd-shadow-play" : ""}
+                ${
+                  isHottake
+                    ? "hot-take-seven"
+                    : ""
+                }
+                ${playKey > 0 && !isHottake ? "uprankd-shadow-play" : ""}
               `}
-              style={{
-                color: "#FF6B35",
-                opacity: 0.14
-              }}
+              style={
+                isHottake
+                  ? undefined
+                  : {
+                      color: "#FF6B35",
+                      opacity: 0.14
+                    }
+              }
             >
               7
+              {
+                isHottake && (
+                  <span
+                    className="
+                      hot-take-seven-flame
+                    "
+                  >
+                    7
+                  </span>
+                )
+              }
             </span>
 
             <span

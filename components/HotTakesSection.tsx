@@ -204,18 +204,8 @@ export default function HotTakesSection({
                           bleed="tile"
                         >
 
-                          <div
-                            aria-label="Hot Take"
-                          >
-                            <RankdMark
-                              variant="hottake"
-                              size="sm"
-                            />
-                          </div>
-
                           <p
                             className="
-                              mt-3
                               text-[10px]
                               font-black
                               uppercase
@@ -254,6 +244,22 @@ export default function HotTakesSection({
                               }
                             </EditionTitle>
                           </h3>
+
+                          <div
+                            aria-label="Hot Take"
+                            className="
+                              mt-4
+                              flex
+                              flex-1
+                              items-end
+                              justify-end
+                            "
+                          >
+                            <RankdMark
+                              variant="hottake"
+                              size="md"
+                            />
+                          </div>
 
                         </EditionHeader>
 
