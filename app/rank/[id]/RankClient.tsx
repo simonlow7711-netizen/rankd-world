@@ -2639,84 +2639,201 @@ export default function RankClient({
           </aside>
 
 
-          <div
-            className="
-              hidden
-              lg:block
-            "
-          >
-
             <div
               className="
-                relative
-                h-full
-                min-h-[280px]
-                overflow-hidden
-                rounded-[28px]
-                border
-                border-black
-                p-8
+                hidden
+                lg:block
               "
-              style={{
-                backgroundColor:
-                  theme.paper
-              }}
             >
 
-              <div
-                className="
-                  absolute
-                  right-[-1rem]
-                  bottom-[-3rem]
-                  text-[15rem]
-                  leading-none
-                  font-black
-                  tracking-[-0.12em]
-                  text-[#FF6B35]/[0.08]
-                  select-none
-                "
-              >
-                7
-              </div>
+            {
+              isHotTake
+                ? (
+                    <Link
+                      href="/create?type=hot-take"
+                      className="
+                        relative
+                        flex
+                        h-full
+                        min-h-[280px]
+                        flex-col
+                        overflow-hidden
+                        rounded-[28px]
+                        border
+                        border-black
+                        p-8
+                        text-left
+                        text-black
+                      "
+                      style={{
+                        backgroundColor:
+                          theme.paper
+                      }}
+                    >
+
+                      <div
+                        className="
+                          pointer-events-none
+                          absolute
+                          right-[-1rem]
+                          bottom-[-3rem]
+                          text-[15rem]
+                          leading-none
+                          font-black
+                          tracking-[-0.12em]
+                          text-[#FF6B35]/[0.08]
+                          select-none
+                        "
+                      >
+                        7
+                      </div>
 
 
-              <div
-                className="
-                  relative
-                  z-10
-                "
-              >
+                      <div
+                        className="
+                          relative
+                          z-10
+                          flex
+                          min-h-full
+                          flex-1
+                          flex-col
+                        "
+                      >
 
-                <p
-                  className="
-                    text-[11px]
-                    uppercase
-                    tracking-[0.2em]
-                    font-black
-                    text-[#FF6B35]
-                  "
-                >
-                  RANKD
-                </p>
+                        <p
+                          className="
+                            text-[11px]
+                            uppercase
+                            tracking-[0.2em]
+                            font-black
+                            text-[#FF6B35]
+                          "
+                        >
+                          HOT TAKE
+                        </p>
 
 
-                <p
-                  className="
-                    mt-4
-                    text-5xl
-                    font-black
-                    leading-[0.85]
-                    tracking-[-0.07em]
-                  "
-                >
-                  Opinion<br />
-                  worth<br />
-                  ranking.
-                </p>
+                        <p
+                          className="
+                            mt-4
+                            text-5xl
+                            font-black
+                            leading-[0.85]
+                            tracking-[-0.07em]
+                          "
+                        >
+                          Drop a<br />
+                          hot take.
+                        </p>
 
-              </div>
 
-            </div>
+                        <p
+                          className="
+                            mt-5
+                            max-w-[14rem]
+                            leading-relaxed
+                            text-[#685C6D]
+                          "
+                        >
+                          Seven names. One take.
+                        </p>
+
+
+                        <div
+                          className="
+                            mt-auto
+                            border-t
+                            border-black/10
+                            pt-5
+                            text-[11px]
+                            uppercase
+                            tracking-[0.18em]
+                            font-black
+                            text-[#FF6B35]
+                          "
+                        >
+                          Create
+                        </div>
+
+                      </div>
+
+                    </Link>
+                  )
+                : (
+                    <div
+                      className="
+                        relative
+                        h-full
+                        min-h-[280px]
+                        overflow-hidden
+                        rounded-[28px]
+                        border
+                        border-black
+                        p-8
+                      "
+                      style={{
+                        backgroundColor:
+                          theme.paper
+                      }}
+                    >
+
+                      <div
+                        className="
+                          pointer-events-none
+                          absolute
+                          right-[-1rem]
+                          bottom-[-3rem]
+                          text-[15rem]
+                          leading-none
+                          font-black
+                          tracking-[-0.12em]
+                          text-[#FF6B35]/[0.08]
+                          select-none
+                        "
+                      >
+                        7
+                      </div>
+
+
+                      <div
+                        className="
+                          relative
+                          z-10
+                        "
+                      >
+
+                        <p
+                          className="
+                            text-[11px]
+                            uppercase
+                            tracking-[0.2em]
+                            font-black
+                            text-[#FF6B35]
+                          "
+                        >
+                          RANKD
+                        </p>
+
+
+                        <p
+                          className="
+                            mt-4
+                            text-5xl
+                            font-black
+                            leading-[0.85]
+                            tracking-[-0.07em]
+                          "
+                        >
+                          Opinion<br />
+                          worth<br />
+                          ranking.
+                        </p>
+
+                      </div>
+
+                    </div>
+                  )
+            }
 
           </div>
 
