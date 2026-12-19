@@ -2642,6 +2642,7 @@ export default function RankClient({
             <div
               className="
                 hidden
+                h-full
                 lg:block
               "
             >
@@ -2653,6 +2654,9 @@ export default function RankClient({
                       href="/create?type=hot-take"
                       className="
                         relative
+                        block
+                        h-full
+                        min-h-[280px]
                         overflow-hidden
                         rounded-[28px]
                         border
