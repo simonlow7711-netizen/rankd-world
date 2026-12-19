@@ -2653,16 +2653,13 @@ export default function RankClient({
                       href="/create?type=hot-take"
                       className="
                         relative
-                        flex
-                        h-full
-                        min-h-[280px]
-                        flex-col
                         overflow-hidden
                         rounded-[28px]
                         border
                         border-black
-                        p-8
-                        text-left
+                        p-7
+                        md:p-8
+                        text-center
                         text-black
                       "
                       style={{
@@ -2673,34 +2670,12 @@ export default function RankClient({
 
                       <div
                         className="
-                          pointer-events-none
-                          absolute
-                          right-[-1rem]
-                          bottom-[-3rem]
-                          text-[15rem]
-                          leading-none
-                          font-black
-                          tracking-[-0.12em]
-                          text-[#FF6B35]/[0.08]
-                          select-none
-                        "
-                      >
-                        7
-                      </div>
-
-
-                      <div
-                        className="
                           relative
                           z-10
-                          flex
-                          min-h-full
-                          flex-1
-                          flex-col
                         "
                       >
 
-                        <p
+                        <span
                           className="
                             text-[11px]
                             uppercase
@@ -2709,39 +2684,47 @@ export default function RankClient({
                             text-[#FF6B35]
                           "
                         >
-                          HOT TAKE
-                        </p>
-
-
-                        <p
-                          className="
-                            mt-4
-                            text-5xl
-                            font-black
-                            leading-[0.85]
-                            tracking-[-0.07em]
-                          "
-                        >
-                          Drop a<br />
-                          hot take.
-                        </p>
-
-
-                        <p
-                          className="
-                            mt-5
-                            max-w-[14rem]
-                            leading-relaxed
-                            text-[#685C6D]
-                          "
-                        >
-                          Seven names. One take.
-                        </p>
+                          HOT TAKE / CREATE
+                        </span>
 
 
                         <div
                           className="
-                            mt-auto
+                            mt-20
+                          "
+                        >
+
+                          <h2
+                            className="
+                              text-4xl
+                              md:text-5xl
+                              font-black
+                              leading-[0.85]
+                              tracking-[-0.06em]
+                            "
+                          >
+                            Drop a hot take.
+                          </h2>
+
+
+                          <p
+                            className="
+                              mx-auto
+                              mt-5
+                              max-w-md
+                              leading-relaxed
+                              text-[#685C6D]
+                            "
+                          >
+                            Seven names. One take.
+                          </p>
+
+                        </div>
+
+
+                        <div
+                          className="
+                            mt-8
                             border-t
                             border-black/10
                             pt-5
@@ -2752,7 +2735,7 @@ export default function RankClient({
                             text-[#FF6B35]
                           "
                         >
-                          Create
+                          Create a hot take
                         </div>
 
                       </div>
