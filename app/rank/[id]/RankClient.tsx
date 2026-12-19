@@ -1236,7 +1236,7 @@ export default function RankClient({
                   >
                     <RankdMark
                       variant="hottake"
-                      size="lg"
+                      size="xl"
                     />
                   </div>
                 )

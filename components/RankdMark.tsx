@@ -1,7 +1,7 @@
 type RankdMarkProps = {
   variant?: "rankd" | "rerankd" | "uprankd" | "hottake"
   color?: string
-  size?: "sm" | "md" | "lg"
+  size?: "sm" | "md" | "lg" | "xl"
   playKey?: number
 }
 
@@ -29,9 +29,11 @@ export default function RankdMark({
   const glyph =
     size === "sm"
       ? "text-[1.2rem]"
-      : size === "lg"
-        ? "text-[4.25rem] sm:text-[4.75rem]"
-        : "text-[3.4rem] sm:text-[3.75rem]"
+      : size === "xl"
+        ? "text-[5.25rem] sm:text-[6rem]"
+        : size === "lg"
+          ? "text-[4.25rem] sm:text-[4.75rem]"
+          : "text-[3.4rem] sm:text-[3.75rem]"
 
   const frame =
     size === "sm"
@@ -40,35 +42,47 @@ export default function RankdMark({
         : isUprankd
           ? "h-8 min-w-[4.85rem] px-0.5"
           : "h-5 w-5"
-      : size === "lg"
+      : size === "xl"
         ? isHottake
-          ? "h-[4.75rem] px-1"
+          ? "h-[6.25rem] sm:h-[7.25rem] px-1"
           : isUprankd
-            ? "h-16 min-w-[11rem] px-1"
-            : "h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem]"
-        : isHottake
-          ? "h-14 px-1"
-          : isUprankd
-            ? "h-12 min-w-[8.5rem] px-1"
-            : "h-14 w-14 sm:h-16 sm:w-16"
+            ? "h-20 min-w-[13.5rem] px-1"
+            : "h-20 w-20"
+        : size === "lg"
+          ? isHottake
+            ? "h-[4.75rem] px-1"
+            : isUprankd
+              ? "h-16 min-w-[11rem] px-1"
+              : "h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem]"
+          : isHottake
+            ? "h-14 px-1"
+            : isUprankd
+              ? "h-12 min-w-[8.5rem] px-1"
+              : "h-14 w-14 sm:h-16 sm:w-16"
 
   const word =
     size === "sm"
       ? "text-[15px]"
-      : size === "lg"
+      : size === "xl"
         ? isHottake
-          ? "text-4xl sm:text-5xl"
-          : "text-4xl"
-        : isHottake
-          ? "text-2xl sm:text-3xl"
-          : "text-2xl"
+          ? "text-5xl sm:text-6xl"
+          : "text-5xl"
+        : size === "lg"
+          ? isHottake
+            ? "text-4xl sm:text-5xl"
+            : "text-4xl"
+          : isHottake
+            ? "text-2xl sm:text-3xl"
+            : "text-2xl"
 
   const shadow =
     size === "sm"
       ? "text-[2.75rem]"
-      : size === "lg"
-        ? "text-[5.5rem]"
-        : "text-[5rem]"
+      : size === "xl"
+        ? "text-[7rem] sm:text-[8.25rem]"
+        : size === "lg"
+          ? "text-[5.5rem]"
+          : "text-[5rem]"
 
   return (
     <span
