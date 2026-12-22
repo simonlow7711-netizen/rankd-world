@@ -78,7 +78,7 @@ export default function HotTakesSection({
               md:text-6xl
             "
           >
-            Seven names. One take.
+            Look. Share. RE-RANK.
           </h2>
 
           <p
@@ -91,7 +91,7 @@ export default function HotTakesSection({
               md:text-lg
             "
           >
-            No links. No commentary. The list, plus why it is right.
+            7 things, RANKD. Join the debate or start your own.
           </p>
 
           <Link
