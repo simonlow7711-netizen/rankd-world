@@ -1446,6 +1446,28 @@ export default function CreateClient(){
     )
 
 
+    try {
+
+      await fetch(
+        "/api/listings/refresh",
+        {
+          method:
+            "POST"
+        }
+      )
+
+    } catch (
+      refreshError
+    ) {
+
+      console.error(
+        "LISTINGS REFRESH ERROR",
+        refreshError
+      )
+
+    }
+
+
     router.push(
       `/rank/${publishedRankingId}`
     )
