@@ -1,7 +1,62 @@
 import { supabase } from "@/utils/supabase"
 
 
+const sessionRankingViews =
+  new Set<string>()
 
+
+function claimRankingView(
+  rankingId:string
+){
+
+  if(
+    sessionRankingViews.has(
+      rankingId
+    )
+  ){
+
+    return false
+
+  }
+
+  sessionRankingViews.add(
+    rankingId
+  )
+
+  try {
+
+    if(
+      typeof window !==
+      "undefined"
+    ){
+
+      const key =
+        `rankd.viewed.${rankingId}`
+
+      if(
+        window.sessionStorage.getItem(
+          key
+        )
+      ){
+
+        return false
+
+      }
+
+      window.sessionStorage.setItem(
+        key,
+        "1"
+      )
+
+    }
+
+  } catch {
+
+  }
+
+  return true
+
+}
 
 
 export async function trackEvent(
@@ -14,20 +69,6 @@ export async function trackEvent(
 
 
   try {
-
-
-    const {
-
-      data:{
-        user
-
-      }
-
-    } = await supabase.auth.getUser()
-
-
-
-
 
 
     const rankingId =
@@ -43,9 +84,30 @@ export async function trackEvent(
       null
 
 
+    if(
+      eventName ===
+      "ranking_viewed"
+      &&
+      rankingId
+      &&
+      !claimRankingView(
+        rankingId
+      )
+    ){
+
+      return
+
+    }
 
 
+    const {
 
+      data:{
+        user
+
+      }
+
+    } = await supabase.auth.getUser()
 
 
     const {
@@ -100,7 +162,6 @@ export async function trackEvent(
 
 
     }
-
 
 
 
