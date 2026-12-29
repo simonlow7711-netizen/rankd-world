@@ -2,6 +2,10 @@
 
 
 import {
+  type ReactNode
+} from "react"
+
+import {
   Eye,
   ThumbsUp,
   RefreshCw
@@ -26,7 +30,28 @@ type RankingEngagementProps = {
 
   cardColor?:string
 
+  onRankd?: () => void
+
+  onRerankd?: () => void
+
+  ranked?: boolean
+
 }
+
+
+const pillClass =
+  `
+    flex
+    min-w-0
+    shrink
+    items-center
+    gap-2
+    rounded-full
+    border
+    px-3
+    py-3
+    md:px-4
+  `
 
 
 export default function RankingEngagement({
@@ -41,11 +66,13 @@ export default function RankingEngagement({
 
   textColor = "#000000",
 
-  mutedColor = "#66615B",
-
   borderColor = "#000000",
 
-  cardColor = "transparent"
+  onRankd,
+
+  onRerankd,
+
+  ranked = false
 
 }: RankingEngagementProps) {
 
@@ -61,7 +88,39 @@ export default function RankingEngagement({
       "transparent",
 
     color:
-      textColor
+      textColor,
+
+    borderColor
+
+  }
+
+
+  function Metric({
+    children
+  }:{
+    children:ReactNode
+  }){
+
+    return (
+
+      <span
+        className="
+          min-w-0
+          truncate
+          text-xl
+          font-black
+          leading-none
+        "
+        style={{
+          color:textColor
+        }}
+      >
+
+        {children}
+
+      </span>
+
+    )
 
   }
 
@@ -79,23 +138,8 @@ export default function RankingEngagement({
     >
 
       <div
-        className="
-          flex
-          min-w-0
-          shrink
-          items-center
-          gap-2
-          rounded-full
-          border
-          px-3
-          py-3
-          md:px-4
-        "
-        style={{
-          ...itemStyle,
-          borderColor:
-            borderColor
-        }}
+        className={pillClass}
+        style={itemStyle}
       >
 
         <Eye
@@ -107,122 +151,142 @@ export default function RankingEngagement({
           style={iconStyle}
         />
 
-        <span
-          className="
-            min-w-0
-            truncate
-            text-xl
-            font-black
-            leading-none
-          "
-          style={{
-            color:textColor
-          }}
-        >
-
+        <Metric>
           {views}
-
-        </span>
-
-      </div>
-
-
-      <div
-        className="
-          flex
-          min-w-0
-          shrink
-          items-center
-          gap-2
-          rounded-full
-          border
-          px-3
-          py-3
-          md:px-4
-        "
-        style={{
-          ...itemStyle,
-          borderColor:
-            borderColor
-        }}
-      >
-
-        <ThumbsUp
-          size={19}
-          strokeWidth={2.5}
-          className="
-            shrink-0
-          "
-          style={iconStyle}
-        />
-
-        <span
-          className="
-            min-w-0
-            truncate
-            text-xl
-            font-black
-            leading-none
-          "
-          style={{
-            color:textColor
-          }}
-        >
-
-          {rankd}
-
-        </span>
+        </Metric>
 
       </div>
 
 
-      <div
-        className="
-          flex
-          min-w-0
-          shrink
-          items-center
-          gap-2
-          rounded-full
-          border
-          px-3
-          py-3
-          md:px-4
-        "
-        style={{
-          ...itemStyle,
-          borderColor:
-            borderColor
-        }}
-      >
+      {
+        onRankd
+          ? (
+              <button
+                type="button"
+                onClick={
+                  onRankd
+                }
+                aria-pressed={
+                  ranked
+                }
+                aria-label="RANKD this ranking"
+                className={`
+                  ${pillClass}
+                  cursor-pointer
+                  transition
+                  hover:border-[var(--engagement-accent,#FF6B35)]
+                  focus:outline-none
+                  focus-visible:ring-2
+                  focus-visible:ring-black/20
+                `}
+                style={{
+                  ...itemStyle,
+                  ["--engagement-accent" as string]:
+                    accentColor
+                }}
+              >
 
-        <RefreshCw
-          size={19}
-          strokeWidth={2.5}
-          className="
-            shrink-0
-          "
-          style={iconStyle}
-        />
+                <ThumbsUp
+                  size={19}
+                  strokeWidth={2.5}
+                  className="
+                    shrink-0
+                  "
+                  style={iconStyle}
+                />
 
-        <span
-          className="
-            min-w-0
-            truncate
-            text-xl
-            font-black
-            leading-none
-          "
-          style={{
-            color:textColor
-          }}
-        >
+                <Metric>
+                  {rankd}
+                </Metric>
 
-          {rerankd}
+              </button>
+            )
+          : (
+              <div
+                className={pillClass}
+                style={itemStyle}
+              >
 
-        </span>
+                <ThumbsUp
+                  size={19}
+                  strokeWidth={2.5}
+                  className="
+                    shrink-0
+                  "
+                  style={iconStyle}
+                />
 
-      </div>
+                <Metric>
+                  {rankd}
+                </Metric>
+
+              </div>
+            )
+      }
+
+
+      {
+        onRerankd
+          ? (
+              <button
+                type="button"
+                onClick={
+                  onRerankd
+                }
+                aria-label="RE-RANKD this ranking"
+                className={`
+                  ${pillClass}
+                  cursor-pointer
+                  transition
+                  hover:border-[var(--engagement-accent,#FF6B35)]
+                  focus:outline-none
+                  focus-visible:ring-2
+                  focus-visible:ring-black/20
+                `}
+                style={{
+                  ...itemStyle,
+                  ["--engagement-accent" as string]:
+                    accentColor
+                }}
+              >
+
+                <RefreshCw
+                  size={19}
+                  strokeWidth={2.5}
+                  className="
+                    shrink-0
+                  "
+                  style={iconStyle}
+                />
+
+                <Metric>
+                  {rerankd}
+                </Metric>
+
+              </button>
+            )
+          : (
+              <div
+                className={pillClass}
+                style={itemStyle}
+              >
+
+                <RefreshCw
+                  size={19}
+                  strokeWidth={2.5}
+                  className="
+                    shrink-0
+                  "
+                  style={iconStyle}
+                />
+
+                <Metric>
+                  {rerankd}
+                </Metric>
+
+              </div>
+            )
+      }
 
     </div>
 

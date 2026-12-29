@@ -1113,6 +1113,19 @@ export default function RankingCard({
                 engagement.rerankd
               }
 
+              onRankd={
+                handleRankd
+              }
+
+              onRerankd={
+                handleRerankd
+              }
+
+              ranked={
+                response ===
+                "rankd"
+              }
+
               accentColor={
                 theme.accentColor
               }
@@ -1155,6 +1168,11 @@ export default function RankingCard({
       >
 
         <RankingResponse
+
+          call={
+            response ??
+            "idle"
+          }
 
           onRankd={
             handleRankd

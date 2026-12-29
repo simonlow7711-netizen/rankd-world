@@ -197,6 +197,19 @@ export default function RankClient({
 
 
   const [
+    listCall,
+    setListCall
+  ] =
+    useState<
+      "idle" |
+      "rankd" |
+      "rerankd"
+    >(
+      "idle"
+    )
+
+
+  const [
     loading,
     setLoading
   ] =
@@ -669,6 +682,11 @@ export default function RankClient({
     }
 
 
+    setListCall(
+      "rerankd"
+    )
+
+
     router.push(
       `/create?${params.toString()}`
     )
@@ -681,6 +699,19 @@ export default function RankClient({
     if(!ranking){
       return
     }
+
+
+    if(
+      listCall !==
+      "idle"
+    ){
+      return
+    }
+
+
+    setListCall(
+      "rankd"
+    )
 
 
     trackEvent(
@@ -1333,6 +1364,16 @@ export default function RankClient({
                   }
                   rerankd={
                     engagement.rerankd
+                  }
+                  onRankd={
+                    handleRankd
+                  }
+                  onRerankd={
+                    rankIt
+                  }
+                  ranked={
+                    listCall ===
+                    "rankd"
                   }
                 />
 
@@ -1999,6 +2040,9 @@ export default function RankClient({
             >
 
               <RankingResponse
+                call={
+                  listCall
+                }
                 onRankd={
                   handleRankd
                 }

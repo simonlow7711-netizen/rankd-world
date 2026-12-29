@@ -14,6 +14,8 @@ type RankingResponseProps = {
 
   onRerankd: () => void
 
+  call?: ResponseState
+
   accent?: string
 
   text?: string
@@ -52,6 +54,8 @@ export default function RankingResponse({
 
   onRerankd,
 
+  call,
+
   accent =
     "text-[#FF6B35]",
 
@@ -76,17 +80,22 @@ export default function RankingResponse({
 
 
   const [
-    response,
-    setResponse
+    internalCall,
+    setInternalCall
   ] =
     useState<ResponseState>(
       "idle"
     )
 
 
+  const response =
+    call ??
+    internalCall
+
+
   function handleRankd() {
 
-    setResponse(
+    setInternalCall(
       "rankd"
     )
 
@@ -97,7 +106,7 @@ export default function RankingResponse({
 
   function handleRerankd() {
 
-    setResponse(
+    setInternalCall(
       "rerankd"
     )
 
