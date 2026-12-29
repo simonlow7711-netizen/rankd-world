@@ -94,12 +94,15 @@ export default function FitEmbed({
       ref={ref}
       className="
         relative
+        isolate
         w-full
         min-w-0
         max-w-full
         overflow-hidden
       "
       style={{
+        clipPath:
+          "inset(0)",
         height:
           fills
             ? height

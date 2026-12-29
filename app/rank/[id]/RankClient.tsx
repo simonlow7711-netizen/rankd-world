@@ -1349,6 +1349,8 @@ export default function RankClient({
 
               <div
                 className="
+                  relative
+                  z-20
                   mt-5
                   flex
                   justify-center
@@ -1364,6 +1366,12 @@ export default function RankClient({
                   }
                   rerankd={
                     engagement.rerankd
+                  }
+                  accentColor={
+                    theme.accentHex
+                  }
+                  textColor={
+                    theme.ink
                   }
                   onRankd={
                     handleRankd

@@ -1088,6 +1088,8 @@ export default function RankingCard({
           <div
 
             className={`
+              relative
+              z-20
               mt-5
               flex
               flex-col

@@ -2,6 +2,7 @@
 
 
 import {
+  useState,
   type ReactNode
 } from "react"
 
@@ -41,6 +42,8 @@ type RankingEngagementProps = {
 
 const pillClass =
   `
+    relative
+    z-20
     flex
     min-w-0
     shrink
@@ -66,7 +69,7 @@ export default function RankingEngagement({
 
   textColor = "#000000",
 
-  borderColor = "#000000",
+  borderColor = "#111111",
 
   onRankd,
 
@@ -75,24 +78,6 @@ export default function RankingEngagement({
   ranked = false
 
 }: RankingEngagementProps) {
-
-
-  const iconStyle = {
-    color: accentColor
-  }
-
-
-  const itemStyle = {
-
-    backgroundColor:
-      "transparent",
-
-    color:
-      textColor,
-
-    borderColor
-
-  }
 
 
   function Metric({
@@ -125,10 +110,128 @@ export default function RankingEngagement({
   }
 
 
+  function Pill({
+    children,
+    onClick,
+    label,
+    pressed = false
+  }:{
+    children:ReactNode
+    onClick?: () => void
+    label?: string
+    pressed?: boolean
+  }){
+
+    const [
+      hot,
+      setHot
+    ] =
+      useState(
+        false
+      )
+
+
+    const active =
+      hot ||
+      pressed
+
+
+    const chrome = {
+      backgroundColor:
+        onClick && active
+          ? `${accentColor}1A`
+          : "transparent",
+      borderColor:
+        onClick && active
+          ? accentColor
+          : borderColor,
+      color:
+        textColor
+    }
+
+
+    if (
+      !onClick
+    ) {
+
+      return (
+
+        <div
+          className={pillClass}
+          style={chrome}
+        >
+
+          {children}
+
+        </div>
+
+      )
+
+    }
+
+
+    return (
+
+      <button
+        type="button"
+        aria-label={
+          label
+        }
+        aria-pressed={
+          pressed
+        }
+        title={
+          label
+        }
+        onClick={
+          event => {
+            event.preventDefault()
+            event.stopPropagation()
+            onClick()
+          }
+        }
+        onMouseEnter={
+          () =>
+            setHot(
+              true
+            )
+        }
+        onMouseLeave={
+          () =>
+            setHot(
+              false
+            )
+        }
+        className={`
+          ${pillClass}
+          cursor-pointer
+          focus:outline-none
+          focus-visible:ring-2
+          focus-visible:ring-black/20
+        `}
+        style={chrome}
+      >
+
+        {children}
+
+      </button>
+
+    )
+
+  }
+
+
+  const iconStyle = {
+    color: accentColor
+  }
+
+
   return (
 
     <div
       className="
+        relative
+        z-20
         flex
         min-w-0
         items-center
@@ -137,10 +240,7 @@ export default function RankingEngagement({
       "
     >
 
-      <div
-        className={pillClass}
-        style={itemStyle}
-      >
+      <Pill>
 
         <Eye
           size={19}
@@ -155,138 +255,56 @@ export default function RankingEngagement({
           {views}
         </Metric>
 
-      </div>
+      </Pill>
 
 
-      {
-        onRankd
-          ? (
-              <button
-                type="button"
-                onClick={
-                  onRankd
-                }
-                aria-pressed={
-                  ranked
-                }
-                aria-label="RANKD this ranking"
-                className={`
-                  ${pillClass}
-                  cursor-pointer
-                  transition
-                  hover:border-[var(--engagement-accent,#FF6B35)]
-                  focus:outline-none
-                  focus-visible:ring-2
-                  focus-visible:ring-black/20
-                `}
-                style={{
-                  ...itemStyle,
-                  ["--engagement-accent" as string]:
-                    accentColor
-                }}
-              >
+      <Pill
+        onClick={
+          onRankd
+        }
+        label="RANKD this ranking"
+        pressed={
+          ranked
+        }
+      >
 
-                <ThumbsUp
-                  size={19}
-                  strokeWidth={2.5}
-                  className="
-                    shrink-0
-                  "
-                  style={iconStyle}
-                />
+        <ThumbsUp
+          size={19}
+          strokeWidth={2.5}
+          className="
+            shrink-0
+          "
+          style={iconStyle}
+        />
 
-                <Metric>
-                  {rankd}
-                </Metric>
+        <Metric>
+          {rankd}
+        </Metric>
 
-              </button>
-            )
-          : (
-              <div
-                className={pillClass}
-                style={itemStyle}
-              >
-
-                <ThumbsUp
-                  size={19}
-                  strokeWidth={2.5}
-                  className="
-                    shrink-0
-                  "
-                  style={iconStyle}
-                />
-
-                <Metric>
-                  {rankd}
-                </Metric>
-
-              </div>
-            )
-      }
+      </Pill>
 
 
-      {
-        onRerankd
-          ? (
-              <button
-                type="button"
-                onClick={
-                  onRerankd
-                }
-                aria-label="RE-RANKD this ranking"
-                className={`
-                  ${pillClass}
-                  cursor-pointer
-                  transition
-                  hover:border-[var(--engagement-accent,#FF6B35)]
-                  focus:outline-none
-                  focus-visible:ring-2
-                  focus-visible:ring-black/20
-                `}
-                style={{
-                  ...itemStyle,
-                  ["--engagement-accent" as string]:
-                    accentColor
-                }}
-              >
+      <Pill
+        onClick={
+          onRerankd
+        }
+        label="RE-RANKD this ranking"
+      >
 
-                <RefreshCw
-                  size={19}
-                  strokeWidth={2.5}
-                  className="
-                    shrink-0
-                  "
-                  style={iconStyle}
-                />
+        <RefreshCw
+          size={19}
+          strokeWidth={2.5}
+          className="
+            shrink-0
+          "
+          style={iconStyle}
+        />
 
-                <Metric>
-                  {rerankd}
-                </Metric>
+        <Metric>
+          {rerankd}
+        </Metric>
 
-              </button>
-            )
-          : (
-              <div
-                className={pillClass}
-                style={itemStyle}
-              >
-
-                <RefreshCw
-                  size={19}
-                  strokeWidth={2.5}
-                  className="
-                    shrink-0
-                  "
-                  style={iconStyle}
-                />
-
-                <Metric>
-                  {rerankd}
-                </Metric>
-
-              </div>
-            )
-      }
+      </Pill>
 
     </div>
 
