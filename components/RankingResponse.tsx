@@ -218,7 +218,10 @@ export default function RankingResponse({
 
       <section
         className={`
+          relative
+          z-20
           mt-5
+          isolate
           border-t
           pt-5
           ${border}
@@ -308,7 +311,10 @@ export default function RankingResponse({
 
       <section
         className={`
+          relative
+          z-20
           mt-5
+          isolate
           border-t
           pt-5
           ${border}
@@ -394,7 +400,10 @@ export default function RankingResponse({
 
     <section
       className={`
+        relative
+        z-20
         mt-6
+        isolate
         border-t
         pt-5
         ${border}

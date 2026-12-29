@@ -638,54 +638,39 @@ export default function RankClient({
     )
 
 
-    const items =
-      [...ranking.items]
-        .sort(
-          (a,b) =>
-            a.position -
-            b.position
-        )
-        .map(
-          item => ({
-            name:
-              item.name,
-
-            externalUrl:
-              item.externalUrl ??
-              null,
-
-            commentary:
-              item.commentary ??
-              null
-          })
-        )
-
-
     const rootId =
       ranking.rootId ??
       ranking.id
 
 
-    router.push(
-      `/create?title=${encodeURIComponent(
-        originalRanking?.title ??
-        ranking.title
-      )}&category=${encodeURIComponent(
-        originalRanking?.category ??
-        ranking.category
-      )}&items=${encodeURIComponent(
-        JSON.stringify(
-          items
-        )
-      )}&parentId=${encodeURIComponent(
-        ranking.id
-      )}&rootId=${encodeURIComponent(
+    const params =
+      new URLSearchParams({
+        title:
+          originalRanking?.title ??
+          ranking.title,
+        category:
+          originalRanking?.category ??
+          ranking.category,
+        parentId:
+          ranking.id,
         rootId
-      )}${
-        ranking.source === "hot_take"
-          ? "&type=hot-take"
-          : ""
-      }`
+      })
+
+
+    if (
+      ranking.source === "hot_take"
+    ) {
+
+      params.set(
+        "type",
+        "hot-take"
+      )
+
+    }
+
+
+    router.push(
+      `/create?${params.toString()}`
     )
 
   }
@@ -2007,6 +1992,8 @@ export default function RankClient({
 
             <div
               className="
+                relative
+                z-20
                 mt-8
               "
             >
